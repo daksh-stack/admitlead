@@ -9,9 +9,10 @@
  */
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, Bot, CalendarCheck, Mail, MapPin, MessageSquare, Phone } from 'lucide-react';
+import { ArrowLeft, Bot, CalendarCheck, Check, Copy, Mail, MapPin, MessageSquare, Phone, ShieldAlert, Sparkles } from 'lucide-react';
 import { useStore } from '../lib/store';
 import { scoringTable } from '../data/sampleData';
+import { feeOfferAdvice, intelligenceProfile, nextBestAction } from '../lib/intelligence';
 import type { PipelineStage } from '../types';
 import { Btn, Card, CardHeader, CategoryBadge, SampleTag, StagePill, Ticks } from '../components/ui';
 
@@ -49,6 +50,7 @@ export default function LeadDetail() {
   const { id } = useParams<{ id: string }>();
   const { state, dispatch } = useStore();
   const [noteText, setNoteText] = useState('');
+  const [copied, setCopied] = useState(false);
 
   const lead = state.leads.find((l) => l.id === id);
 
@@ -71,6 +73,43 @@ export default function LeadDetail() {
   }
 
   const conversation = state.conversations.find((c) => c.leadId === lead.id);
+
+  // ---- Simulated intelligence layer (src/lib/intelligence.ts) ----
+  const intel = intelligenceProfile(lead);
+  const signals = intel.signals;
+  const feeAdvice = feeOfferAdvice(lead);
+  const nba = nextBestAction(lead);
+  const isParent = signals.persona === 'parent';
+  const personaLabel = isParent ? 'Parent-led enquiry' : 'Student-led enquiry';
+  const personaEmphasis = isParent
+    ? 'Lead with safety, fee transparency and faculty credibility — parents decide on trust and clear costs.'
+    : 'Lead with faculty style, the demo-class experience and peer/batch culture — students decide on how learning feels.';
+  const suggestedReply = `Namaste ${lead.name} ji, ${nba.pitchAngle} ${nba.action} — ${nba.bestTime} would suit best. Shall I confirm? (Draft — simulated, not sent)`;
+  const firstObjection = signals.objections[0];
+  const objectionTip = firstObjection
+    ? `Acknowledge "${firstObjection}" first, answer only from the approved knowledge base, then offer a counselor call — never invent a discount or a result.`
+    : 'No objection detected yet — keep the conversation on the next step and invite questions about fees, faculty or timings.';
+  const callNotesSummary = [
+    lead.notes.length > 0 ? `Notes: ${lead.notes.join(' ')}` : 'No counselor notes yet.',
+    `Signals: intent ${signals.intent}, urgency ${signals.urgency}, engagement ${signals.engagementScore}/100, last active ${signals.lastActivityHours}h ago.`,
+  ].join(' ');
+  const followUpDraft = `Hi ${lead.name}, following up on your ${lead.course} enquiry. ${nba.reason} Happy to help on WhatsApp or a short call — what time works for you? (Draft — simulated, not sent)`;
+
+  const copyReply = async () => {
+    try {
+      await navigator.clipboard.writeText(suggestedReply);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  const riskStyles: Record<string, string> = {
+    High: 'bg-red-50 text-red-700 ring-red-200',
+    Medium: 'bg-amber-50 text-amber-700 ring-amber-200',
+    Low: 'bg-emerald-50 text-emerald-700 ring-emerald-200',
+  };
   const events = [...state.timeline]
     .filter((t) => t.leadId === lead.id)
     .sort((a, b) => b.time.localeCompare(a.time));
@@ -166,6 +205,177 @@ export default function LeadDetail() {
           ))}
         </dl>
       </Card>
+
+      {/* Deep Student Intelligence Profile (simulated) */}
+      <Card>
+        <CardHeader
+          title="Deep Student Intelligence Profile (simulated)"
+          subtitle="Signals inferred by the intelligence layer from this lead's sample activity"
+          right={<SampleTag>Simulated</SampleTag>}
+        />
+        <div className="grid gap-5 px-5 py-4 lg:grid-cols-3">
+          <dl className="grid grid-cols-2 gap-x-4 gap-y-3 lg:col-span-2">
+            {(
+              [
+                ['Class', lead.classLevel],
+                ['Course', lead.course],
+                ['Target year', String(lead.targetYear)],
+                ['Intent', signals.intent],
+                ['Urgency', signals.urgency],
+                ['Budget signal', signals.budgetSignal],
+                ['Preferred mode', signals.preferredMode],
+                ['Location', lead.location],
+                ['Persona', personaLabel],
+                ['Best contact window', intel.bestContactWindow],
+                [
+                  'Goes cold in',
+                  intel.coldInHours !== null ? `~${intel.coldInHours}h` : 'Not at risk soon',
+                ],
+                ['Channels seen on', signals.channels.join(', ') || 'WhatsApp'],
+              ] as Array<[string, string]>
+            ).map(([label, value]) => (
+              <div key={label}>
+                <dt className="text-[11px] font-medium uppercase tracking-wide text-slate-400">
+                  {label}
+                </dt>
+                <dd className="mt-0.5 text-sm text-slate-800">{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="space-y-4">
+            <div>
+              <p className="text-xs font-medium text-slate-500">Conversion probability (simulated)</p>
+              <p className="mt-0.5 text-3xl font-bold text-slate-900">
+                {Math.round(intel.conversionProbability)}%
+              </p>
+              <div className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-slate-100">
+                <div
+                  className="h-full rounded-full bg-emerald-500"
+                  style={{ width: `${Math.min(100, Math.max(0, intel.conversionProbability))}%` }}
+                />
+              </div>
+            </div>
+            <div>
+              <p className="text-xs font-medium text-slate-500">Engagement score</p>
+              <p className="mt-0.5 text-sm font-semibold text-slate-900">
+                {signals.engagementScore} / 100
+              </p>
+              <div className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-slate-100">
+                <div
+                  className="h-full rounded-full bg-emerald-500"
+                  style={{ width: `${Math.min(100, Math.max(0, signals.engagementScore))}%` }}
+                />
+              </div>
+            </div>
+            <p className="flex items-center gap-2 text-sm">
+              <span className="text-xs font-medium text-slate-500">Risk level</span>
+              <span
+                className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold ring-1 ring-inset ${riskStyles[intel.riskLevel]}`}
+              >
+                {intel.riskLevel}
+              </span>
+            </p>
+          </div>
+        </div>
+        <div className="space-y-3 border-t border-slate-100 px-5 py-4">
+          <div>
+            <p className="mb-1.5 text-xs font-medium uppercase tracking-wide text-slate-400">
+              Objections detected (sample)
+            </p>
+            {signals.objections.length > 0 ? (
+              <div className="flex flex-wrap gap-1.5">
+                {signals.objections.map((o) => (
+                  <span
+                    key={o}
+                    className="rounded-full bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-700 ring-1 ring-inset ring-amber-200"
+                  >
+                    {o}
+                  </span>
+                ))}
+              </div>
+            ) : (
+              <p className="text-sm text-slate-500">No objections detected yet.</p>
+            )}
+          </div>
+          <p className="rounded-lg bg-slate-50 px-3 py-2 text-sm text-slate-700">
+            <span className="font-semibold">{personaLabel}:</span> {personaEmphasis}
+          </p>
+          <p className="text-sm text-slate-700">
+            <span className="font-semibold">Recommended pitch angle:</span> {intel.recommendedPitchAngle}
+          </p>
+        </div>
+      </Card>
+
+      <div className="grid gap-5 lg:grid-cols-2">
+        {/* Fee & offer intelligence */}
+        <Card>
+          <CardHeader
+            title="Fee & offer intelligence"
+            subtitle="Simulated advice — never auto-sent"
+            right={<SampleTag>Simulated</SampleTag>}
+          />
+          <div className="space-y-3 px-5 py-4">
+            <p className="text-sm font-semibold text-slate-900">{feeAdvice.recommendation}</p>
+            <p className="text-sm text-slate-600">{feeAdvice.rationale}</p>
+            {feeAdvice.requiresApproval && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-red-50 px-2 py-0.5 text-xs font-semibold text-red-700 ring-1 ring-inset ring-red-200">
+                <ShieldAlert size={12} /> Owner approval required
+              </span>
+            )}
+          </div>
+        </Card>
+
+        {/* Counselor Copilot (simulated) */}
+        <Card>
+          <CardHeader
+            title="Counselor Copilot (simulated)"
+            subtitle="Drafts for the counselor — nothing is sent automatically"
+            right={<SampleTag>Simulated</SampleTag>}
+          />
+          <div className="space-y-4 px-5 py-4 text-sm">
+            <p className="text-slate-700">
+              <span className="font-semibold text-slate-900">Summary:</span> {lead.name} is a{' '}
+              {lead.category} {lead.course} lead ({personaLabel.toLowerCase()}) at stage “
+              {lead.stage}” — {Math.round(intel.conversionProbability)}% simulated conversion
+              probability, {intel.riskLevel.toLowerCase()} risk, best reached in{' '}
+              {intel.bestContactWindow}.
+            </p>
+            <div>
+              <div className="mb-1 flex items-center justify-between gap-2">
+                <p className="text-xs font-medium uppercase tracking-wide text-slate-400">
+                  Suggested reply
+                </p>
+                <button
+                  type="button"
+                  onClick={copyReply}
+                  className="inline-flex items-center gap-1 rounded-lg bg-white px-2 py-1 text-xs font-medium text-slate-600 ring-1 ring-inset ring-slate-300 hover:bg-slate-50"
+                >
+                  {copied ? <Check size={12} /> : <Copy size={12} />}
+                  {copied ? 'Copied' : 'Copy'}
+                </button>
+              </div>
+              <p className="rounded-lg bg-emerald-50 px-3 py-2 text-slate-700">{suggestedReply}</p>
+            </div>
+            <p className="text-slate-700">
+              <span className="font-semibold text-slate-900">Objection-handling tip:</span>{' '}
+              {objectionTip}
+            </p>
+            <p className="text-slate-700">
+              <span className="font-semibold text-slate-900">Auto call-notes summary:</span>{' '}
+              {callNotesSummary}
+            </p>
+            <div>
+              <p className="mb-1 text-xs font-medium uppercase tracking-wide text-slate-400">
+                Follow-up draft
+              </p>
+              <p className="rounded-lg bg-slate-50 px-3 py-2 text-slate-700">{followUpDraft}</p>
+            </div>
+            <p className="flex items-center gap-1.5 text-xs text-slate-400">
+              <Sparkles size={13} /> All copilot content is simulated/sample for this demo.
+            </p>
+          </div>
+        </Card>
+      </div>
 
       <div className="grid gap-5 lg:grid-cols-2">
         {/* Score breakdown + PRD scoring table */}

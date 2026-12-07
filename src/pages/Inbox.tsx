@@ -8,8 +8,13 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle,
+  AtSign,
   Bot,
+  Globe,
+  Mail,
+  MessageCircle,
   MessageSquareText,
+  PhoneMissed,
   RotateCcw,
   Search,
   Send,
@@ -20,7 +25,47 @@ import { generateReply } from '../lib/aiEngine';
 import type { Qualification } from '../lib/aiEngine';
 import { Btn, SampleTag, Ticks } from '../components/ui';
 import { counselorName } from '../data/sampleData';
-import type { ChatMessage, ClassLevel, CourseName, DemoSlot, Lead } from '../types';
+import { getSignals, intelligenceProfile, nextBestAction } from '../lib/intelligence';
+import type { ChatMessage, ClassLevel, Conversation, CourseName, DemoSlot, Lead } from '../types';
+
+type ChannelName = 'WhatsApp' | 'Website chat' | 'Instagram DM' | 'Email' | 'Voice (missed call)';
+
+const CHANNEL_FILTERS: Array<'All' | ChannelName> = [
+  'All',
+  'WhatsApp',
+  'Website chat',
+  'Instagram DM',
+  'Email',
+  'Voice (missed call)',
+];
+
+/** Conversation.channel is optional in the contract — absent means WhatsApp. */
+const channelOf = (c: Conversation): ChannelName =>
+  ((c as Conversation & { channel?: ChannelName }).channel ?? 'WhatsApp') as ChannelName;
+
+function ChannelIcon({ channel, size = 11 }: { channel: ChannelName; size?: number }) {
+  switch (channel) {
+    case 'Website chat':
+      return <Globe size={size} />;
+    case 'Instagram DM':
+      return <AtSign size={size} />;
+    case 'Email':
+      return <Mail size={size} />;
+    case 'Voice (missed call)':
+      return <PhoneMissed size={size} />;
+    default:
+      return <MessageCircle size={size} />;
+  }
+}
+
+function ChannelChip({ channel }: { channel: ChannelName }) {
+  return (
+    <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600">
+      <ChannelIcon channel={channel} />
+      {channel}
+    </span>
+  );
+}
 
 const makeId = () => `m-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 
@@ -123,10 +168,11 @@ export default function Inbox() {
         <div>
           <h1 className="flex items-center gap-2 text-xl font-bold text-slate-900">
             <MessageSquareText size={22} className="text-emerald-600" />
-            WhatsApp Inbox
+            Omnichannel Inbox
           </h1>
           <p className="mt-1 text-sm text-slate-500">
-            Parent conversations handled by AdmitAI (simulated) — or try the AI yourself.
+            Parent conversations across WhatsApp, website chat, Instagram, email and voice —
+            handled by AdmitAI (simulated) — or try the AI yourself.
           </p>
         </div>
         <SampleTag>Sample data · Simulated WhatsApp</SampleTag>
@@ -170,6 +216,7 @@ export default function Inbox() {
 function CounselorInbox() {
   const { state, dispatch } = useStore();
   const [search, setSearch] = useState('');
+  const [channelFilter, setChannelFilter] = useState<'All' | ChannelName>('All');
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [simInput, setSimInput] = useState('');
   const [counselorInput, setCounselorInput] = useState('');
@@ -184,7 +231,10 @@ function CounselorInbox() {
 
   const filtered = state.conversations.filter((c) => {
     const lead = leadById(c.leadId);
-    return !search.trim() || lead?.name.toLowerCase().includes(search.trim().toLowerCase());
+    const matchesSearch =
+      !search.trim() || lead?.name.toLowerCase().includes(search.trim().toLowerCase());
+    const matchesChannel = channelFilter === 'All' || channelOf(c) === channelFilter;
+    return matchesSearch && matchesChannel;
   });
 
   const selected =
@@ -352,7 +402,17 @@ function CounselorInbox() {
   const counselorLabel = counselorName(lead.counselorId);
   const escalationReason = escalations[selected.id];
 
+  // Counselor Copilot (simulated) for the selected conversation's lead.
+  const copilotProfile = intelligenceProfile(lead);
+  const copilotAction = nextBestAction(lead);
+  const copilotReply = `Namaste ${lead.name} ji, ${copilotAction.pitchAngle} ${copilotAction.action} — ${copilotAction.bestTime} would suit best. Shall I confirm? (Draft — simulated, not sent)`;
+  const copilotObjection = copilotProfile.signals.objections[0];
+  const copilotTip = copilotObjection
+    ? `Acknowledge "${copilotObjection}" first, answer only from the approved knowledge base, then offer a counselor call — never invent a discount or a result.`
+    : 'No objection detected yet — keep the conversation on the next step and invite questions about fees, faculty or timings.';
+
   return (
+    <div className="space-y-4">
     <div className="flex h-[640px] overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
       {/* Conversation list */}
       <div className="flex w-80 shrink-0 flex-col border-r border-slate-200">
@@ -365,6 +425,23 @@ function CounselorInbox() {
               placeholder="Search by lead name…"
               className="w-full bg-transparent text-sm text-slate-800 outline-none placeholder:text-slate-400"
             />
+          </div>
+          {/* Channel filter tabs */}
+          <div className="mt-2.5 flex flex-wrap gap-1.5">
+            {CHANNEL_FILTERS.map((ch) => (
+              <button
+                key={ch}
+                type="button"
+                onClick={() => setChannelFilter(ch)}
+                className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition ${
+                  channelFilter === ch
+                    ? 'bg-emerald-600 text-white'
+                    : 'bg-white text-slate-600 ring-1 ring-inset ring-slate-200 hover:bg-slate-50'
+                }`}
+              >
+                {ch}
+              </button>
+            ))}
           </div>
         </div>
         <div className="nice-scroll flex-1 overflow-y-auto">
@@ -412,6 +489,7 @@ function CounselorInbox() {
                         {conv.unread}
                       </span>
                     )}
+                    <ChannelChip channel={channelOf(conv)} />
                   </span>
                 </span>
               </button>
@@ -431,6 +509,14 @@ function CounselorInbox() {
             <p className="text-xs text-slate-500">
               {lead.phone} · {lead.course} · {lead.classLevel}
             </p>
+            <p className="mt-1 text-[11px] font-medium text-slate-400">
+              Unified profile — same student across all channels
+            </p>
+            <div className="mt-1.5 flex flex-wrap gap-1.5">
+              {getSignals(lead).channels.map((ch) => (
+                <ChannelChip key={ch} channel={ch as ChannelName} />
+              ))}
+            </div>
           </div>
           <div className="flex items-center gap-1 rounded-lg bg-slate-100 p-1">
             <button
@@ -540,6 +626,40 @@ function CounselorInbox() {
           </div>
         )}
       </div>
+    </div>
+
+    {/* Counselor Copilot (simulated) — compact, for the selected lead */}
+    <div className="rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="flex items-center gap-2 text-sm font-semibold text-slate-900">
+          <Sparkles size={15} className="text-emerald-600" />
+          Counselor Copilot — {lead.name}
+        </p>
+        <SampleTag>Simulated</SampleTag>
+      </div>
+      <div className="mt-3 grid gap-4 text-sm lg:grid-cols-2">
+        <div>
+          <p className="mb-1 text-xs font-medium uppercase tracking-wide text-slate-400">
+            Suggested reply
+          </p>
+          <p className="rounded-lg bg-emerald-50 px-3 py-2 text-slate-700">{copilotReply}</p>
+          <p className="mt-2 text-xs text-slate-500">
+            Next best action: {copilotAction.action} · Risk: {copilotAction.riskLevel} · Best
+            contact window: {copilotProfile.bestContactWindow}
+          </p>
+        </div>
+        <div>
+          <p className="mb-1 text-xs font-medium uppercase tracking-wide text-slate-400">
+            Objection-handling tip
+          </p>
+          <p className="text-slate-700">{copilotTip}</p>
+          <p className="mt-2 text-xs text-slate-500">
+            Conversion probability (simulated): {Math.round(copilotProfile.conversionProbability)}%
+            · Engagement: {copilotProfile.signals.engagementScore}/100
+          </p>
+        </div>
+      </div>
+    </div>
     </div>
   );
 }

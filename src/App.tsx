@@ -15,6 +15,11 @@ import Sequences from './pages/Sequences';
 import Knowledge from './pages/Knowledge';
 import Reports from './pages/Reports';
 import Settings from './pages/Settings';
+import Actions from './pages/Actions';
+import Campaigns from './pages/Campaigns';
+import Studio from './pages/Studio';
+import Retention from './pages/Retention';
+import Advisor from './pages/Advisor';
 
 export default function App() {
   return (
@@ -30,6 +35,11 @@ export default function App() {
             <Route path="/sequences" element={<Sequences />} />
             <Route path="/knowledge" element={<Knowledge />} />
             <Route path="/reports" element={<Reports />} />
+            <Route path="/actions" element={<Actions />} />
+            <Route path="/campaigns" element={<Campaigns />} />
+            <Route path="/studio" element={<Studio />} />
+            <Route path="/retention" element={<Retention />} />
+            <Route path="/advisor" element={<Advisor />} />
             <Route path="/settings" element={<Settings />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>

@@ -36,6 +36,7 @@ import type {
   Batch,
   ChatMessage,
   Conversation,
+  ContentDraft,
   Counselor,
   Course,
   DemoBooking,
@@ -63,6 +64,7 @@ export interface AppState {
   sequences: Sequence[];
   counselors: Counselor[];
   timeline: TimelineEvent[];
+  contentDrafts: ContentDraft[];
 }
 
 const seedState = (): AppState => ({
@@ -77,6 +79,7 @@ const seedState = (): AppState => ({
   sequences,
   counselors,
   timeline: timelineEvents,
+  contentDrafts: [],
 });
 
 const loadState = (): AppState => {
@@ -111,6 +114,8 @@ export type Action =
   | { type: 'SET_HANDLED_BY'; conversationId: string; handledBy: 'ai' | 'human' }
   | { type: 'SET_OPTED_OUT'; leadId: string }
   | { type: 'MARK_READ'; conversationId: string }
+  | { type: 'ADD_CONTENT_DRAFT'; draft: ContentDraft }
+  | { type: 'SET_CONTENT_DRAFT_STATUS'; id: string; status: ContentDraft['status'] }
   | { type: 'RESET_DEMO' };
 
 const categoryForScore = (score: number, stage: PipelineStage): Lead['category'] => {
@@ -302,6 +307,17 @@ function reducer(state: AppState, action: Action): AppState {
         ...state,
         conversations: state.conversations.map((c) =>
           c.id === action.conversationId ? { ...c, unread: 0 } : c,
+        ),
+      };
+    }
+    case 'ADD_CONTENT_DRAFT': {
+      return { ...state, contentDrafts: [action.draft, ...state.contentDrafts] };
+    }
+    case 'SET_CONTENT_DRAFT_STATUS': {
+      return {
+        ...state,
+        contentDrafts: state.contentDrafts.map((d) =>
+          d.id === action.id ? { ...d, status: action.status } : d,
         ),
       };
     }

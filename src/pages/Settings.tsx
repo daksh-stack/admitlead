@@ -6,9 +6,17 @@
  * with the PRD §12 permissions matrix, onboarding checklist, and the
  * danger zone (reset demo data).
  */
-import { AlertTriangle, Check, CheckCircle2, Clock, MessageCircle, Minus, Trash2 } from 'lucide-react';
+import { AlertTriangle, Check, CheckCircle2, Clock, MessageCircle, Minus, ShieldCheck, Trash2 } from 'lucide-react';
 import { useStore } from '../lib/store';
+import { auditLog } from '../data/sampleData';
 import { Btn, Card, CardHeader, SampleTag } from '../components/ui';
+
+const GUARDRAILS = [
+  'Owner approval is required for discounts, broadcasts and price changes — the AI never sends them on its own.',
+  'Opt-out is enforced instantly: a "STOP" reply marks the lead opted out and halts all automation for them.',
+  'The AI answers only from the approved knowledge base — it never fabricates fees, discounts, results or ranks.',
+  'DPDP consent-first messaging: no message goes to a lead without recorded consent.',
+];
 
 const PERMISSIONS: { action: string; Owner: string; Manager: string; Counselor: string; Viewer: string }[] = [
   { action: 'View dashboard', Owner: '✓', Manager: '✓', Counselor: '✓', Viewer: '✓' },
@@ -179,6 +187,55 @@ export default function Settings() {
             </li>
           ))}
         </ul>
+      </Card>
+
+      <Card>
+        <CardHeader title="Guardrails" subtitle="Governance rules the AI operates under" />
+        <ul className="space-y-2.5 px-5 py-4">
+          {GUARDRAILS.map((g) => (
+            <li key={g} className="flex items-start gap-2.5 text-sm text-slate-700">
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+              {g}
+            </li>
+          ))}
+        </ul>
+      </Card>
+
+      <Card>
+        <CardHeader
+          title="Audit log (sample)"
+          subtitle="Every AI action, recommendation and data change is logged — governance layer."
+          right={<SampleTag />}
+        />
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-sm">
+            <thead>
+              <tr className="border-b border-slate-100 text-xs uppercase tracking-wide text-slate-500">
+                <th className="px-5 py-3 font-medium">Time</th>
+                <th className="px-5 py-3 font-medium">Actor</th>
+                <th className="px-5 py-3 font-medium">Action</th>
+                <th className="px-5 py-3 font-medium">Detail</th>
+              </tr>
+            </thead>
+            <tbody>
+              {(auditLog ?? []).map((e) => (
+                <tr key={e.id} className="border-b border-slate-50 last:border-0">
+                  <td className="whitespace-nowrap px-5 py-3 text-slate-500">{e.time}</td>
+                  <td className="whitespace-nowrap px-5 py-3 font-medium text-slate-800">{e.actor}</td>
+                  <td className="whitespace-nowrap px-5 py-3 text-slate-700">{e.action}</td>
+                  <td className="px-5 py-3 text-slate-600">{e.detail}</td>
+                </tr>
+              ))}
+              {(auditLog ?? []).length === 0 && (
+                <tr>
+                  <td colSpan={4} className="px-5 py-6 text-sm text-slate-500">
+                    No audit events in the sample data yet.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
       </Card>
 
       <Card className="border-red-200">

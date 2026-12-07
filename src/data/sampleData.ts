@@ -9,16 +9,20 @@
  * never directly from here, so the swap is localised.
  */
 import type {
+  AuditEvent,
   Batch,
+  Campaign,
   Conversation,
   Counselor,
   Course,
   DemoBooking,
   DemoSlot,
+  EnrolledStudent,
   Faculty,
   Faq,
   Institute,
   Lead,
+  LeadSignals,
   Sequence,
   TimelineEvent,
 } from '../types';
@@ -189,11 +193,36 @@ export const leads: Lead[] = [
 ];
 
 // ---------------------------------------------------------------------------
+// Lead intelligence signals (SAMPLE — one entry per lead, derived from each
+// lead's stage / score / notes above; consumed by src/lib/intelligence.ts)
+// ---------------------------------------------------------------------------
+export const leadSignals: Record<string, LeadSignals> = {
+  l1: { intent: 'Wants NEET admission for son — asked fees and a discount', urgency: 'High', budgetSignal: 'Asked about discount', preferredMode: 'Morning batch (offline)', persona: 'parent', objections: ['Fees'], engagementScore: 88, lastActivityHours: 4, channels: ['WhatsApp', 'Voice (missed call)'] },
+  l2: { intent: 'Exploring JEE coaching for Class 11, evening batch', urgency: 'Medium', budgetSignal: 'No budget discussion yet', preferredMode: 'Evening batch (offline)', persona: 'parent', objections: [], engagementScore: 62, lastActivityHours: 3, channels: ['WhatsApp'] },
+  l3: { intent: 'Dropper interested in dedicated repeater batch after centre visit', urgency: 'Medium', budgetSignal: 'No budget discussion yet', preferredMode: 'Morning batch (offline)', persona: 'parent', objections: [], engagementScore: 65, lastActivityHours: 30, channels: ['WhatsApp', 'Voice (missed call)'] },
+  l4: { intent: 'NEET demo booked — mother accompanying, morning batch', urgency: 'High', budgetSignal: 'Asked about fees', preferredMode: 'Morning batch (offline)', persona: 'parent', objections: [], engagementScore: 80, lastActivityHours: 5, channels: ['WhatsApp'] },
+  l5: { intent: 'JEE demo booked for 8 Dec morning', urgency: 'High', budgetSignal: 'Asked about fees', preferredMode: 'Morning batch (offline)', persona: 'student', objections: [], engagementScore: 72, lastActivityHours: 28, channels: ['WhatsApp', 'Website chat'] },
+  l6: { intent: 'Attended Dropper demo, loved it — ready to discuss payment', urgency: 'High', budgetSignal: 'Asked about installments', preferredMode: 'Morning batch (offline)', persona: 'parent', objections: ['Fees'], engagementScore: 92, lastActivityHours: 3, channels: ['WhatsApp'] },
+  l7: { intent: 'Booked NEET demo but did not attend — needs reschedule', urgency: 'Medium', budgetSignal: 'No budget discussion yet', preferredMode: 'Not specified', persona: 'parent', objections: ['Timing'], engagementScore: 38, lastActivityHours: 26, channels: ['WhatsApp'] },
+  l8: { intent: 'Attended demo, actively discussing fee installments', urgency: 'High', budgetSignal: 'Asked about installments', preferredMode: 'Evening batch (offline)', persona: 'parent', objections: ['Fees'], engagementScore: 90, lastActivityHours: 4, channels: ['WhatsApp'] },
+  l9: { intent: 'NEET demo booked for 9 Dec evening', urgency: 'Medium', budgetSignal: 'No budget discussion yet', preferredMode: 'Evening batch (offline)', persona: 'parent', objections: [], engagementScore: 58, lastActivityHours: 30, channels: ['WhatsApp'] },
+  l10: { intent: 'Qualified — wants JEE evening batch, demo rescheduled once', urgency: 'Medium', budgetSignal: 'Asked about fees', preferredMode: 'Evening batch', persona: 'student', objections: ['Timing'], engagementScore: 60, lastActivityHours: 32, channels: ['Website chat', 'WhatsApp'] },
+  l11: { intent: 'Enrolled in JEE Morning Rankers batch', urgency: 'Low', budgetSignal: 'Fee paid (sample)', preferredMode: 'Morning batch (offline)', persona: 'student', objections: [], engagementScore: 85, lastActivityHours: 72, channels: ['WhatsApp'] },
+  l12: { intent: 'Just exploring Class 11 foundation for next year', urgency: 'Low', budgetSignal: 'No budget discussion yet', preferredMode: 'Not specified', persona: 'parent', objections: [], engagementScore: 25, lastActivityHours: 30, channels: ['WhatsApp'] },
+  l13: { intent: 'Asked NEET fees on Instagram at night — parent of Class 12 student', urgency: 'Medium', budgetSignal: 'Asked about fees', preferredMode: 'Not specified', persona: 'parent', objections: [], engagementScore: 68, lastActivityHours: 6, channels: ['Instagram DM', 'WhatsApp'] },
+  l14: { intent: 'In fee discussion — mother wants to meet counselor in person before paying', urgency: 'High', budgetSignal: 'Asked about installments', preferredMode: 'Morning batch (offline)', persona: 'parent', objections: ['Fees'], engagementScore: 84, lastActivityHours: 5, channels: ['WhatsApp'] },
+  l15: { intent: 'Opted out — replied STOP, do not contact', urgency: 'Low', budgetSignal: 'No budget discussion', preferredMode: 'Not specified', persona: 'parent', objections: [], engagementScore: 5, lastActivityHours: 58, channels: ['WhatsApp'] },
+  l16: { intent: 'Enrolled in NEET Evening Lakshya batch', urgency: 'Low', budgetSignal: 'Fee paid (sample)', preferredMode: 'Evening batch (offline)', persona: 'parent', objections: [], engagementScore: 82, lastActivityHours: 96, channels: ['WhatsApp'] },
+  l17: { intent: 'Attended Dropper demo, comparing with another institute', urgency: 'Medium', budgetSignal: 'No budget discussion yet', preferredMode: 'Morning batch (offline)', persona: 'student', objections: ['Comparing institutes'], engagementScore: 66, lastActivityHours: 30, channels: ['WhatsApp'] },
+  l18: { intent: 'Invalid — wrong number, belongs to a different family', urgency: 'Low', budgetSignal: 'No budget discussion', preferredMode: 'Not specified', persona: 'parent', objections: [], engagementScore: 0, lastActivityHours: 8, channels: ['WhatsApp'] },
+};
+
+// ---------------------------------------------------------------------------
 // WhatsApp conversations (sample threads, PRD §7 Journey 1)
 // ---------------------------------------------------------------------------
 export const conversations: Conversation[] = [
   {
-    id: 'conv1', leadId: 'l1', handledBy: 'ai', unread: 2, lastMessageAt: '2026-12-06T10:24:00',
+    id: 'conv1', leadId: 'l1', channel: 'WhatsApp', handledBy: 'ai', unread: 2, lastMessageAt: '2026-12-06T10:24:00',
     messages: [
       { id: 'm1', conversationId: 'conv1', sender: 'parent', direction: 'inbound', text: 'Hi, I saw your ad. My son is in Class 12 and wants to prepare for NEET. What are the fees?', time: '2026-12-05T18:02:00', status: 'read' },
       { id: 'm2', conversationId: 'conv1', sender: 'ai', direction: 'outbound', text: 'Namaste! Welcome to Apex NEET Academy, Indore. 🙏 I can help you with NEET preparation details. First, may I know — is your son in Class 11, Class 12, or is he a dropper?', time: '2026-12-05T18:02:00', status: 'read', source: 'Qualification flow — Step 1 (course/class)', confidence: 0.98 },
@@ -206,7 +235,7 @@ export const conversations: Conversation[] = [
     ],
   },
   {
-    id: 'conv2', leadId: 'l6', handledBy: 'human', unread: 0, lastMessageAt: '2026-12-06T09:12:00',
+    id: 'conv2', channel: 'WhatsApp', leadId: 'l6', handledBy: 'human', unread: 0, lastMessageAt: '2026-12-06T09:12:00',
     messages: [
       { id: 'm1', conversationId: 'conv2', sender: 'parent', direction: 'inbound', text: 'Hi, my daughter is a dropper. She gave NEET last year. Do you have a separate batch for droppers?', time: '2026-12-01T11:20:00', status: 'read' },
       { id: 'm2', conversationId: 'conv2', sender: 'ai', direction: 'outbound', text: 'Yes! We have a dedicated Dropper batch — "Second Innings" — starting 7 December, Morning 7–10 AM, offline at our Vijay Nagar centre. It is a full one-year revision + intensive test series batch for repeaters.', time: '2026-12-01T11:20:00', status: 'read', source: 'Knowledge base — Batches', confidence: 0.97 },
@@ -217,7 +246,7 @@ export const conversations: Conversation[] = [
     ],
   },
   {
-    id: 'conv3', leadId: 'l4', handledBy: 'ai', unread: 1, lastMessageAt: '2026-12-06T08:40:00',
+    id: 'conv3', channel: 'WhatsApp', leadId: 'l4', handledBy: 'ai', unread: 1, lastMessageAt: '2026-12-06T08:40:00',
     messages: [
       { id: 'm1', conversationId: 'conv3', sender: 'parent', direction: 'inbound', text: 'Namaste, mujhe NEET coaching ke baare mein jaanna hai. Meri beti Class 12 mein hai.', time: '2026-12-03T16:40:00', status: 'read' },
       { id: 'm2', conversationId: 'conv3', sender: 'ai', direction: 'outbound', text: 'Namaste! 🙏 Apex NEET Academy mein aapka swagat hai. Aapki beti NEET 2027 ke liye taiyari kar rahi hain? Class 12 ke liye hamara naya batch 14 December se shuru ho raha hai — Morning 7–10 AM ya Evening 4–7 PM, kaunsa timing theek rahega?', time: '2026-12-03T16:40:00', status: 'read', source: 'Qualification flow — Step 1 (Hindi)', confidence: 0.95 },
@@ -228,7 +257,7 @@ export const conversations: Conversation[] = [
     ],
   },
   {
-    id: 'conv4', leadId: 'l15', handledBy: 'ai', unread: 0, lastMessageAt: '2026-12-04T19:30:00',
+    id: 'conv4', channel: 'WhatsApp', leadId: 'l15', handledBy: 'ai', unread: 0, lastMessageAt: '2026-12-04T19:30:00',
     messages: [
       { id: 'm1', conversationId: 'conv4', sender: 'parent', direction: 'inbound', text: 'Hi, JEE coaching fees kya hai?', time: '2026-11-25T10:00:00', status: 'read' },
       { id: 'm2', conversationId: 'conv4', sender: 'ai', direction: 'outbound', text: 'Namaste! Our JEE Main + Advanced fee range is ₹90,000 – ₹1,25,000. May I know which class your son is in — Class 11, 12, or dropper?', time: '2026-11-25T10:00:00', status: 'read', source: 'FAQ — Fees', confidence: 0.96 },
@@ -237,7 +266,7 @@ export const conversations: Conversation[] = [
     ],
   },
   {
-    id: 'conv5', leadId: 'l8', handledBy: 'human', unread: 0, lastMessageAt: '2026-12-05T20:15:00',
+    id: 'conv5', channel: 'WhatsApp', leadId: 'l8', handledBy: 'human', unread: 0, lastMessageAt: '2026-12-05T20:15:00',
     messages: [
       { id: 'm1', conversationId: 'conv5', sender: 'parent', direction: 'inbound', text: 'My daughter attended the demo yesterday. Who teaches Physics?', time: '2026-12-05T12:00:00', status: 'read' },
       { id: 'm2', conversationId: 'conv5', sender: 'ai', direction: 'outbound', text: 'Physics is taught by Prof. Suresh Agrawal (M.Sc. Physics, IIT Delhi) — 16 years of experience teaching NEET & JEE Physics. He focuses on numerical problem-solving and concept-first teaching.', time: '2026-12-05T12:00:00', status: 'read', source: 'Knowledge base — Faculty', confidence: 0.98 },
@@ -246,7 +275,7 @@ export const conversations: Conversation[] = [
     ],
   },
   {
-    id: 'conv6', leadId: 'l2', handledBy: 'ai', unread: 3, lastMessageAt: '2026-12-06T11:05:00',
+    id: 'conv6', channel: 'WhatsApp', leadId: 'l2', handledBy: 'ai', unread: 3, lastMessageAt: '2026-12-06T11:05:00',
     messages: [
       { id: 'm1', conversationId: 'conv6', sender: 'parent', direction: 'inbound', text: 'Hello, I want JEE coaching details for my son in Class 11.', time: '2026-12-06T10:58:00', status: 'read' },
       { id: 'm2', conversationId: 'conv6', sender: 'ai', direction: 'outbound', text: 'Hello! Welcome to Apex NEET Academy. For Class 11 students targeting JEE 2028, we have a Foundation + JEE batch. Which timing suits him — Morning 7–10 AM or Evening 4–7 PM?', time: '2026-12-06T10:58:00', status: 'read', source: 'Qualification flow — Step 1', confidence: 0.97 },
@@ -254,6 +283,66 @@ export const conversations: Conversation[] = [
       { id: 'm4', conversationId: 'conv6', sender: 'ai', direction: 'outbound', text: 'We are at 3rd Floor, Sapphire Business Hub, AB Road, Vijay Nagar, Indore 452010 — 5 minutes from Vijay Nagar Square. Shall I book a free demo class for the Evening JEE batch?', time: '2026-12-06T11:05:00', status: 'delivered', source: 'FAQ — Location', confidence: 0.99 },
     ],
   },
+  {
+    id: 'conv7', leadId: 'l13', channel: 'Instagram DM', handledBy: 'ai', unread: 1, lastMessageAt: '2026-12-06T22:14:00',
+    messages: [
+      { id: 'm1', conversationId: 'conv7', sender: 'parent', direction: 'inbound', text: 'Hi, saw your NEET post. My daughter is in Class 12 — what are the fees?', time: '2026-12-06T22:11:00', status: 'read' },
+      { id: 'm2', conversationId: 'conv7', sender: 'ai', direction: 'outbound', text: 'Namaste! 🙏 Our NEET UG fee range is ₹85,000 – ₹1,20,000 depending on the batch. For Class 12 targeting NEET 2027, the new batch starts 14 December — Morning 7–10 AM or Evening 4–7 PM.', time: '2026-12-06T22:12:00', status: 'read', source: 'FAQ — Fees', confidence: 0.95 },
+      { id: 'm3', conversationId: 'conv7', sender: 'parent', direction: 'inbound', text: 'Evening batch. Can she try a demo class first?', time: '2026-12-06T22:14:00', status: 'read' },
+      { id: 'm4', conversationId: 'conv7', sender: 'ai', direction: 'outbound', text: 'Yes — one free demo class is available. Instagram DMs are easy to miss at night, so shall I continue this on WhatsApp and book her demo there? Just confirm your WhatsApp number is the best one to reach you on.', time: '2026-12-06T22:14:00', status: 'delivered', source: 'Qualification flow — channel handoff (Instagram → WhatsApp)', confidence: 0.93 },
+    ],
+  },
+  {
+    id: 'conv8', leadId: 'l10', channel: 'Website chat', handledBy: 'ai', unread: 0, lastMessageAt: '2026-12-05T19:32:00',
+    messages: [
+      { id: 'm1', conversationId: 'conv8', sender: 'parent', direction: 'inbound', text: 'Hi, I am Tanvi, Class 11. I want JEE coaching — is there an evening batch? School gets over late.', time: '2026-12-05T19:30:00', status: 'read' },
+      { id: 'm2', conversationId: 'conv8', sender: 'ai', direction: 'outbound', text: 'Hi Tanvi! Yes — our JEE Evening "Achievers" batch runs 4:00 – 7:00 PM and starts 4 January 2027, which suits school hours. Physics, Chemistry and Maths are covered with weekly tests.', time: '2026-12-05T19:31:00', status: 'read', source: 'Knowledge base — Batches', confidence: 0.96 },
+      { id: 'm3', conversationId: 'conv8', sender: 'parent', direction: 'inbound', text: 'Good. Can I attend a demo before joining?', time: '2026-12-05T19:32:00', status: 'read' },
+      { id: 'm4', conversationId: 'conv8', sender: 'ai', direction: 'outbound', text: 'Of course — there is an online JEE demo on 8 Dec, 4:00 – 7:00 PM. I have noted your interest; our counselor Rahul Verma will confirm the rescheduled slot with you on WhatsApp.', time: '2026-12-05T19:32:00', status: 'delivered', source: 'Demo booking — slot s4', confidence: 0.94 },
+    ],
+  },
+  {
+    id: 'conv9', leadId: 'l3', channel: 'Voice (missed call)', handledBy: 'ai', unread: 1, lastMessageAt: '2026-12-05T13:05:00',
+    messages: [
+      { id: 'm1', conversationId: 'conv9', sender: 'parent', direction: 'inbound', text: '📞 Missed call transcript (sample): Caller enquired about the Dropper batch for their son, asked when the next batch starts and whether a demo class is possible this week. Call dropped before a counselor could pick up.', time: '2026-12-05T13:02:00', status: 'read' },
+      { id: 'm2', conversationId: 'conv9', sender: 'ai', direction: 'outbound', text: 'Namaste, this is Apex NEET Academy, Indore — sorry we missed your call. 🙏 Our Dropper batch "Second Innings" started 7 December (Morning 7–10 AM) and seats are still open. Shall our counselor call you back today to book a free demo slot for your son?', time: '2026-12-05T13:05:00', status: 'delivered', source: 'Missed-call follow-up — callback + demo offer', confidence: 0.92 },
+    ],
+  },
+];
+
+// ---------------------------------------------------------------------------
+// Campaigns (SAMPLE — ROI contrast for the elite dashboard)
+// ---------------------------------------------------------------------------
+export const campaigns: Campaign[] = [
+  { id: 'camp1', name: 'NEET Dropper — Indore', goal: 'Enrollments for Dropper batch', audience: 'Parents of NEET repeaters, Indore', leads: 64, enrolled: 11, spendINR: 185000, roi: 3.2, status: 'Active' },
+  { id: 'camp2', name: 'NEET 2027 — Vijay Nagar', goal: 'Demo bookings for NEET 2027 batches', audience: 'Parents of Class 12 students, Vijay Nagar', leads: 96, enrolled: 13, spendINR: 240000, roi: 2.1, status: 'Active' },
+  { id: 'camp3', name: 'JEE 2028 — Broad', goal: 'Enquiries for JEE 2028 foundation', audience: 'Broad Class 11 audience, Indore', leads: 58, enrolled: 3, spendINR: 150000, roi: 0.8, status: 'Paused' },
+];
+
+// ---------------------------------------------------------------------------
+// Enrolled students (SAMPLE — retention / upsell view)
+// ---------------------------------------------------------------------------
+export const enrolledStudents: EnrolledStudent[] = [
+  { id: 'es1', name: 'Yash Thakur', course: 'JEE Main + Advanced', attendancePct: 94, lastTestScore: 88, lastActiveDays: 1, flags: [], upsell: 'All-India Test Series' },
+  { id: 'es2', name: 'Kavya Iyer', course: 'NEET UG', attendancePct: 97, lastTestScore: 92, lastActiveDays: 0, flags: [], milestone: 'Scored 92% in weekly test — good moment to request a testimonial/referral' },
+  { id: 'es3', name: 'Ishaan Mehta', course: 'NEET UG', attendancePct: 62, lastTestScore: 54, lastActiveDays: 3, flags: ['Missed 3 classes'] },
+  { id: 'es4', name: 'Ananya Rao', course: 'NEET UG', attendancePct: 78, lastTestScore: 41, lastActiveDays: 2, flags: ['Low test score'], upsell: 'Crash Course' },
+  { id: 'es5', name: 'Rohan Desai', course: 'JEE Main + Advanced', attendancePct: 71, lastTestScore: 63, lastActiveDays: 6, flags: ['Inactive 6 days'] },
+  { id: 'es6', name: 'Sneha Patil', course: 'Class 12', attendancePct: 89, lastTestScore: 76, lastActiveDays: 1, flags: [], upsell: 'All-India Test Series' },
+];
+
+// ---------------------------------------------------------------------------
+// Audit log (SAMPLE — compliance / activity trail)
+// ---------------------------------------------------------------------------
+export const auditLog: AuditEvent[] = [
+  { id: 'au1', time: '2026-12-06T10:24:00', actor: 'AdmitAI', action: 'AI reply sent', detail: 'Replied to Aarav Gupta (l1) on WhatsApp from FAQ — Fees (confidence 0.96).' },
+  { id: 'au2', time: '2026-12-06T10:24:00', actor: 'AdmitAI', action: 'Escalation to counselor', detail: 'Discount question from Aarav Gupta (l1) escalated to Priya Sharma — AI cannot approve discounts.' },
+  { id: 'au3', time: '2026-12-06T10:26:00', actor: 'Priya Sharma', action: 'Discount approval requested', detail: 'Discount request for Aarav Gupta (l1) routed to owner Rohit Sharma for approval.' },
+  { id: 'au4', time: '2026-12-06T09:40:00', actor: 'Ananya Patel', action: 'Broadcast draft created — pending approval', detail: 'Sample broadcast draft for NEET 2027 parents created; not sent — awaiting owner approval.' },
+  { id: 'au5', time: '2026-12-04T19:30:00', actor: 'System', action: 'Opt-out enforced', detail: 'Aditya Singh (l15) replied STOP — all automated messaging stopped immediately.' },
+  { id: 'au6', time: '2026-12-06T10:24:00', actor: 'System', action: 'Stage change', detail: 'Aarav Gupta (l1): New enquiry → Contacted; marked Hot (score 82).' },
+  { id: 'au7', time: '2026-12-01T11:25:00', actor: 'AdmitAI', action: 'Demo booked', detail: 'Demo booked for Sana Khan (l6) — Dropper batch, 7 Dec 7:00 AM (slot s5).' },
+  { id: 'au8', time: '2026-12-05T15:10:00', actor: 'Ananya Patel', action: 'Knowledge-base edit', detail: 'FAQ "Do you offer scholarships?" reviewed and kept published (no fee figures changed).' },
 ];
 
 // ---------------------------------------------------------------------------

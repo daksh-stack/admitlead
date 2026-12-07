@@ -85,9 +85,18 @@ export interface ChatMessage {
   confidence?: number;
 }
 
+export type Channel =
+  | 'WhatsApp'
+  | 'Website chat'
+  | 'Instagram DM'
+  | 'Email'
+  | 'Voice (missed call)';
+
 export interface Conversation {
   id: string;
   leadId: string;
+  /** Channel this conversation arrived on. Absent = WhatsApp. */
+  channel?: Channel;
   /** 'ai' = AdmitAI is handling, 'human' = counselor has taken over. */
   handledBy: 'ai' | 'human';
   unread: number;
@@ -194,6 +203,60 @@ export interface Counselor {
   demosBooked: number;
   enrollments: number;
   active: boolean;
+}
+
+/** Simulated per-lead intelligence signals (SAMPLE — see src/lib/intelligence.ts). */
+export interface LeadSignals {
+  intent: string;
+  urgency: 'High' | 'Medium' | 'Low';
+  budgetSignal: string;
+  preferredMode: string;
+  persona: 'parent' | 'student';
+  objections: string[];
+  engagementScore: number;
+  lastActivityHours: number;
+  channels: Channel[];
+}
+
+export interface Campaign {
+  id: string;
+  name: string;
+  goal: string;
+  audience: string;
+  leads: number;
+  enrolled: number;
+  spendINR: number;
+  roi: number;
+  status: 'Active' | 'Paused' | 'Draft';
+}
+
+export interface EnrolledStudent {
+  id: string;
+  name: string;
+  course: string;
+  attendancePct: number;
+  lastTestScore: number;
+  lastActiveDays: number;
+  flags: string[];
+  upsell?: string;
+  milestone?: string;
+}
+
+export interface AuditEvent {
+  id: string;
+  time: string;
+  actor: string;
+  action: string;
+  detail: string;
+}
+
+export interface ContentDraft {
+  id: string;
+  type: string;
+  courseName: string;
+  text: string;
+  createdAt: string;
+  status: 'Draft' | 'Approved';
 }
 
 export interface Institute {

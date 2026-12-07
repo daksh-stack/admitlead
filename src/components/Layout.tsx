@@ -1,5 +1,5 @@
 /**
- * App shell: sidebar navigation + top demo banner + outlet.
+ * App shell: grouped sidebar navigation + top demo banner + outlet.
  * Every page renders under this layout so the "frontend-only demo"
  * banner is visible everywhere (honesty requirement for the pitch).
  */
@@ -9,24 +9,63 @@ import {
   BookOpen,
   CalendarCheck,
   GraduationCap,
+  HeartHandshake,
   KanbanSquare,
   LayoutDashboard,
+  ListChecks,
+  Megaphone,
   MessageSquareText,
+  PenLine,
   Repeat2,
   Settings,
+  Sparkles,
   Users,
 } from 'lucide-react';
 import { useStore } from '../lib/store';
 
-const nav = [
-  { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
-  { to: '/pipeline', label: 'Pipeline', icon: KanbanSquare },
-  { to: '/inbox', label: 'WhatsApp Inbox', icon: MessageSquareText },
-  { to: '/demos', label: 'Demo Classes', icon: CalendarCheck },
-  { to: '/sequences', label: 'Follow-ups', icon: Repeat2 },
-  { to: '/knowledge', label: 'Knowledge Base', icon: BookOpen },
-  { to: '/reports', label: 'Reports', icon: BarChart3 },
-  { to: '/settings', label: 'Settings', icon: Settings },
+type NavItem = {
+  to: string;
+  label: string;
+  icon: typeof LayoutDashboard;
+  end?: boolean;
+};
+
+const navGroups: { heading?: string; items: NavItem[] }[] = [
+  {
+    heading: 'Overview',
+    items: [
+      { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
+      { to: '/advisor', label: 'Growth Advisor', icon: Sparkles },
+    ],
+  },
+  {
+    heading: 'Admissions',
+    items: [
+      { to: '/inbox', label: 'Omnichannel Inbox', icon: MessageSquareText },
+      { to: '/pipeline', label: 'Pipeline', icon: KanbanSquare },
+      { to: '/actions', label: 'Next Actions', icon: ListChecks },
+      { to: '/demos', label: 'Demo Classes', icon: CalendarCheck },
+      { to: '/campaigns', label: 'Campaigns', icon: Megaphone },
+    ],
+  },
+  {
+    heading: 'Intelligence',
+    items: [
+      { to: '/knowledge', label: 'Knowledge Base', icon: BookOpen },
+      { to: '/studio', label: 'Content Studio', icon: PenLine },
+      { to: '/sequences', label: 'Follow-ups', icon: Repeat2 },
+    ],
+  },
+  {
+    heading: 'Students',
+    items: [
+      { to: '/retention', label: 'Retention', icon: HeartHandshake },
+      { to: '/reports', label: 'Reports', icon: BarChart3 },
+    ],
+  },
+  {
+    items: [{ to: '/settings', label: 'Settings', icon: Settings }],
+  },
 ];
 
 export default function Layout() {
@@ -41,7 +80,7 @@ export default function Layout() {
           </span>
           <div>
             <p className="text-base font-bold leading-tight text-white">AdmitAI</p>
-            <p className="text-[11px] leading-tight text-slate-400">AI admissions counselor</p>
+            <p className="text-[11px] leading-tight text-slate-400">AI Chief Admissions Officer</p>
           </div>
         </div>
         <div className="mx-5 mb-3 rounded-lg bg-slate-800 px-3 py-2">
@@ -50,21 +89,32 @@ export default function Layout() {
           </p>
           <p className="mt-0.5 text-[11px] text-slate-400">{institute.city} · Sample institute</p>
         </div>
-        <nav className="flex-1 space-y-0.5 overflow-y-auto px-3 nice-scroll">
-          {nav.map(({ to, label, icon: Icon, end }) => (
-            <NavLink
-              key={to}
-              to={to}
-              end={end}
-              className={({ isActive }) =>
-                `flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition ${
-                  isActive ? 'bg-emerald-600 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white'
-                }`
-              }
-            >
-              <Icon size={17} />
-              {label}
-            </NavLink>
+        <nav className="flex-1 space-y-4 overflow-y-auto px-3 pb-3 nice-scroll">
+          {navGroups.map((group, gi) => (
+            <div key={group.heading ?? `group-${gi}`}>
+              {group.heading && (
+                <p className="px-3 pb-1.5 text-[10px] font-semibold uppercase tracking-widest text-slate-500">
+                  {group.heading}
+                </p>
+              )}
+              <div className="space-y-0.5">
+                {group.items.map(({ to, label, icon: Icon, end }) => (
+                  <NavLink
+                    key={to}
+                    to={to}
+                    end={end}
+                    className={({ isActive }) =>
+                      `flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition ${
+                        isActive ? 'bg-emerald-600 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                      }`
+                    }
+                  >
+                    <Icon size={17} />
+                    {label}
+                  </NavLink>
+                ))}
+              </div>
+            </div>
           ))}
         </nav>
         <div className="border-t border-slate-800 px-5 py-3">
