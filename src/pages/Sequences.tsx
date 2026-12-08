@@ -19,22 +19,23 @@ export default function Sequences() {
   const { state, dispatch } = useStore();
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-bold text-slate-900">Follow-up sequences</h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Follow-up sequences</h1>
+        <p className="mt-1 text-[13px] text-slate-500">
           Automated WhatsApp follow-ups triggered by lead events. <SampleTag />
         </p>
       </div>
 
-      <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+      <div className="rounded-lg border border-amber-200/70 bg-amber-50 px-4 py-2.5 text-[13px] leading-relaxed text-amber-800">
         Sequences send WhatsApp template messages automatically in the real product. In this demo
         nothing is sent — toggles and clones only update local state.
       </div>
 
-      <div className="grid gap-4">
+      <Card className="overflow-hidden">
+        <div className="divide-y divide-slate-100">
         {state.sequences.map((seq) => (
-          <Card key={seq.id}>
+          <div key={seq.id}>
             <CardHeader
               title={seq.name}
               subtitle={`Trigger: ${seq.trigger}`}
@@ -95,9 +96,10 @@ export default function Sequences() {
                 </Btn>
               </div>
             </div>
-          </Card>
+          </div>
         ))}
-      </div>
+        </div>
+      </Card>
     </div>
   );
 }

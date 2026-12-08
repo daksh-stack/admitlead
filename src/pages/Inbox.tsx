@@ -163,14 +163,14 @@ export default function Inbox() {
   const [mode, setMode] = useState<'counselor' | 'try'>('counselor');
 
   return (
-    <div>
-      <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="flex items-center gap-2 text-xl font-bold text-slate-900">
+          <h1 className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-slate-900">
             <MessageSquareText size={22} className="text-emerald-600" />
             Omnichannel Inbox
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-[13px] text-slate-500">
             Parent conversations across WhatsApp, website chat, Instagram, email and voice —
             handled by AdmitAI (simulated) — or try the AI yourself.
           </p>
@@ -179,11 +179,11 @@ export default function Inbox() {
       </div>
 
       {/* Mode tabs */}
-      <div className="mb-4 flex gap-2">
+      <div className="flex gap-2">
         <button
           type="button"
           onClick={() => setMode('counselor')}
-          className={`rounded-lg px-4 py-2 text-sm font-medium transition ${
+          className={`h-10 rounded-lg px-4 text-sm font-medium transition ${
             mode === 'counselor'
               ? 'bg-slate-900 text-white'
               : 'bg-white text-slate-600 ring-1 ring-inset ring-slate-300 hover:bg-slate-50'
@@ -194,7 +194,7 @@ export default function Inbox() {
         <button
           type="button"
           onClick={() => setMode('try')}
-          className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold transition ${
+          className={`inline-flex h-10 items-center gap-1.5 rounded-lg px-4 text-sm font-semibold transition ${
             mode === 'try'
               ? 'bg-emerald-600 text-white shadow-sm'
               : 'bg-emerald-600 text-white opacity-80 hover:opacity-100'
@@ -412,11 +412,11 @@ function CounselorInbox() {
     : 'No objection detected yet — keep the conversation on the next step and invite questions about fees, faculty or timings.';
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
     <div className="flex h-[640px] overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
       {/* Conversation list */}
       <div className="flex w-80 shrink-0 flex-col border-r border-slate-200">
-        <div className="border-b border-slate-100 p-3">
+        <div className="border-b border-slate-100 p-4">
           <div className="flex items-center gap-2 rounded-lg bg-slate-100 px-3 py-2">
             <Search size={15} className="shrink-0 text-slate-400" />
             <input
@@ -427,7 +427,7 @@ function CounselorInbox() {
             />
           </div>
           {/* Channel filter tabs */}
-          <div className="mt-2.5 flex flex-wrap gap-1.5">
+          <div className="mt-3 flex flex-wrap gap-1.5">
             {CHANNEL_FILTERS.map((ch) => (
               <button
                 key={ch}
@@ -455,7 +455,7 @@ function CounselorInbox() {
                 key={conv.id}
                 type="button"
                 onClick={() => selectConversation(conv.id)}
-                className={`flex w-full items-start gap-3 border-b border-slate-100 px-4 py-3 text-left transition ${
+                className={`flex w-full items-start gap-3 border-b border-slate-100 px-4 py-3.5 text-left transition ${
                   active ? 'bg-emerald-50' : 'hover:bg-slate-50'
                 }`}
               >
@@ -503,7 +503,7 @@ function CounselorInbox() {
 
       {/* Chat pane */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-6 py-4">
           <div>
             <p className="text-sm font-semibold text-slate-900">{lead.name}</p>
             <p className="text-xs text-slate-500">
@@ -556,7 +556,7 @@ function CounselorInbox() {
           </p>
         )}
 
-        <div ref={scrollRef} className="chat-bg nice-scroll flex-1 space-y-3 overflow-y-auto px-5 py-4">
+        <div ref={scrollRef} className="chat-bg nice-scroll flex-1 space-y-4 overflow-y-auto px-6 py-5">
           {selected.messages.map((msg) => (
             <ChatBubble
               key={msg.id}
@@ -576,7 +576,7 @@ function CounselorInbox() {
         </div>
 
         {/* Quick replies */}
-        <div className="flex flex-wrap gap-2 border-t border-slate-100 px-4 pt-3">
+        <div className="flex flex-wrap gap-2 border-t border-slate-100 px-5 pt-3.5">
           {QUICK_REPLIES.map((q) => (
             <button
               key={q.label}
@@ -590,7 +590,7 @@ function CounselorInbox() {
         </div>
 
         {/* Simulate parent reply */}
-        <div className="flex items-center gap-2 px-4 py-3">
+        <div className="flex items-center gap-2 px-5 py-3.5">
           <input
             value={simInput}
             onChange={(e) => setSimInput(e.target.value)}
@@ -610,7 +610,7 @@ function CounselorInbox() {
           </p>
         )}
         {selected.handledBy === 'human' && (
-          <div className="flex items-center gap-2 border-t border-slate-100 bg-slate-50 px-4 py-3">
+          <div className="flex items-center gap-2 border-t border-slate-100 bg-slate-50 px-5 py-3.5">
             <input
               value={counselorInput}
               onChange={(e) => setCounselorInput(e.target.value)}
@@ -629,31 +629,31 @@ function CounselorInbox() {
     </div>
 
     {/* Counselor Copilot (simulated) — compact, for the selected lead */}
-    <div className="rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-sm">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="flex items-center gap-2 text-sm font-semibold text-slate-900">
-          <Sparkles size={15} className="text-emerald-600" />
+    <div className="rounded-xl border border-slate-200 bg-white shadow-sm transition-all hover:shadow-md">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-6 py-5">
+        <p className="flex items-center gap-2 text-[15px] font-semibold text-slate-900">
+          <Sparkles size={18} className="text-emerald-600" />
           Counselor Copilot — {lead.name}
         </p>
         <SampleTag>Simulated</SampleTag>
       </div>
-      <div className="mt-3 grid gap-4 text-sm lg:grid-cols-2">
-        <div>
-          <p className="mb-1 text-xs font-medium uppercase tracking-wide text-slate-400">
+      <div className="grid gap-0 text-sm lg:grid-cols-2 lg:divide-x lg:divide-slate-100">
+        <div className="border-t border-slate-100 px-6 py-5">
+          <p className="mb-2 text-[11px] font-medium uppercase tracking-wider text-slate-400">
             Suggested reply
           </p>
-          <p className="rounded-lg bg-emerald-50 px-3 py-2 text-slate-700">{copilotReply}</p>
-          <p className="mt-2 text-xs text-slate-500">
+          <p className="rounded-lg bg-emerald-50 px-3.5 py-2.5 text-slate-700">{copilotReply}</p>
+          <p className="mt-3 text-[13px] text-slate-500">
             Next best action: {copilotAction.action} · Risk: {copilotAction.riskLevel} · Best
             contact window: {copilotProfile.bestContactWindow}
           </p>
         </div>
-        <div>
-          <p className="mb-1 text-xs font-medium uppercase tracking-wide text-slate-400">
+        <div className="border-t border-slate-100 px-6 py-5">
+          <p className="mb-2 text-[11px] font-medium uppercase tracking-wider text-slate-400">
             Objection-handling tip
           </p>
           <p className="text-slate-700">{copilotTip}</p>
-          <p className="mt-2 text-xs text-slate-500">
+          <p className="mt-3 text-[13px] text-slate-500">
             Conversion probability (simulated): {Math.round(copilotProfile.conversionProbability)}%
             · Engagement: {copilotProfile.signals.engagementScore}/100
           </p>
@@ -819,7 +819,7 @@ function TryAiChat() {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <div className="mb-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+      <div className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 px-5 py-4 text-sm text-emerald-800">
         <p className="font-semibold">Try: &lsquo;Hi, I want NEET coaching for my daughter in Class 12&rsquo; → then ask about fees → then &lsquo;book a demo&rsquo; → try &lsquo;STOP&rsquo; or &lsquo;I want a discount&rsquo; to see escalation.</p>
         <p className="mt-1 text-xs text-emerald-700">
           This is a simulated, rule-based AI — not a real LLM, no real messages are sent.
@@ -827,8 +827,8 @@ function TryAiChat() {
       </div>
 
       <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-        <div className="flex items-center justify-between border-b border-slate-100 px-5 py-3">
-          <p className="flex items-center gap-2 text-sm font-semibold text-slate-900">
+        <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4">
+          <p className="flex items-center gap-2 text-[15px] font-semibold text-slate-900">
             <Bot size={16} className="text-emerald-600" />
             AdmitAI (simulated) — chat as a parent
           </p>
@@ -849,7 +849,7 @@ function TryAiChat() {
           </p>
         )}
 
-        <div ref={scrollRef} className="chat-bg nice-scroll h-[480px] space-y-3 overflow-y-auto px-5 py-4">
+        <div ref={scrollRef} className="chat-bg nice-scroll h-[480px] space-y-4 overflow-y-auto px-6 py-5">
           {messages.map((msg) => (
             <ChatBubble
               key={msg.id}
@@ -879,7 +879,7 @@ function TryAiChat() {
           )}
         </div>
 
-        <div className="flex items-center gap-2 border-t border-slate-100 px-4 py-3">
+        <div className="flex items-center gap-2 border-t border-slate-100 px-5 py-3.5">
           <input
             value={input}
             onChange={(e) => setInput(e.target.value)}

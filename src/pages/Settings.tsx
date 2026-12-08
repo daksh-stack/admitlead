@@ -53,36 +53,36 @@ export default function Settings() {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-bold text-slate-900">Settings</h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Settings</h1>
+        <p className="mt-1 text-[13px] text-slate-500">
           Institute profile, WhatsApp connection, roles and demo data. <SampleTag />
         </p>
       </div>
 
       <Card>
         <CardHeader title="Institute profile" subtitle="Read-only in this demo" />
-        <div className="grid gap-4 px-5 py-4 sm:grid-cols-2">
-          <label className="block">
-            <span className="mb-1 block text-xs font-medium text-slate-500">Institute name</span>
-            <input type="text" value={institute.name} disabled className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700" />
+        <div className="divide-y divide-slate-100">
+          <label className="flex flex-wrap items-center gap-4 px-5 py-3.5">
+            <span className="w-36 shrink-0 text-[13px] font-medium text-slate-500">Institute name</span>
+            <input type="text" value={institute.name} disabled className="h-10 min-w-0 flex-1 rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm text-slate-700" />
           </label>
-          <label className="block">
-            <span className="mb-1 block text-xs font-medium text-slate-500">City</span>
-            <input type="text" value={institute.city} disabled className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700" />
+          <label className="flex flex-wrap items-center gap-4 px-5 py-3.5">
+            <span className="w-36 shrink-0 text-[13px] font-medium text-slate-500">City</span>
+            <input type="text" value={institute.city} disabled className="h-10 min-w-0 flex-1 rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm text-slate-700" />
           </label>
-          <label className="block sm:col-span-2">
-            <span className="mb-1 block text-xs font-medium text-slate-500">Address</span>
-            <input type="text" value={institute.address} disabled className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700" />
+          <label className="flex flex-wrap items-center gap-4 px-5 py-3.5">
+            <span className="w-36 shrink-0 text-[13px] font-medium text-slate-500">Address</span>
+            <input type="text" value={institute.address} disabled className="h-10 min-w-0 flex-1 rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm text-slate-700" />
           </label>
-          <label className="block">
-            <span className="mb-1 block text-xs font-medium text-slate-500">Phone</span>
-            <input type="text" value={institute.phone} disabled className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700" />
+          <label className="flex flex-wrap items-center gap-4 px-5 py-3.5">
+            <span className="w-36 shrink-0 text-[13px] font-medium text-slate-500">Phone</span>
+            <input type="text" value={institute.phone} disabled className="h-10 min-w-0 flex-1 rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm text-slate-700" />
           </label>
-          <label className="block">
-            <span className="mb-1 block text-xs font-medium text-slate-500">WhatsApp number</span>
-            <input type="text" value={institute.whatsappNumber} disabled className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700" />
+          <label className="flex flex-wrap items-center gap-4 px-5 py-3.5">
+            <span className="w-36 shrink-0 text-[13px] font-medium text-slate-500">WhatsApp number</span>
+            <input type="text" value={institute.whatsappNumber} disabled className="h-10 min-w-0 flex-1 rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm text-slate-700" />
           </label>
         </div>
         <p className="border-t border-slate-100 px-5 py-3 text-xs text-slate-500">
@@ -93,7 +93,7 @@ export default function Settings() {
       <Card>
         <CardHeader title="WhatsApp connection" subtitle="Meta WhatsApp Business API" />
         <div className="px-5 py-4">
-          <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-4">
+          <div className="rounded-lg border border-red-200/70 bg-red-50 px-4 py-3">
             <p className="flex items-center gap-2 text-sm font-semibold text-red-800">
               <AlertTriangle className="h-4 w-4" />
               Demo — not connected
@@ -117,7 +117,7 @@ export default function Settings() {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-slate-100 text-xs uppercase tracking-wide text-slate-500">
+              <tr className="border-b border-slate-100 text-[11px] uppercase tracking-wider text-slate-400">
                 <th className="px-5 py-3 font-medium">Name</th>
                 <th className="px-5 py-3 font-medium">Role</th>
                 <th className="px-5 py-3 font-medium">Email</th>
@@ -127,12 +127,12 @@ export default function Settings() {
             </thead>
             <tbody>
               {state.counselors.map((c) => (
-                <tr key={c.id} className="border-b border-slate-50 last:border-0">
-                  <td className="px-5 py-3 font-medium text-slate-800">{c.name}</td>
-                  <td className="px-5 py-3 text-slate-600">{c.role}</td>
-                  <td className="px-5 py-3 text-slate-600">{c.email}</td>
-                  <td className="px-5 py-3 text-slate-600">{c.phone}</td>
-                  <td className="px-5 py-3 text-slate-600">{c.active ? 'Yes' : 'No'}</td>
+                <tr key={c.id} className="border-b border-slate-100 transition-colors hover:bg-slate-50 last:border-0">
+                  <td className="px-5 py-3.5 font-medium text-slate-800">{c.name}</td>
+                  <td className="px-5 py-3.5 text-slate-600">{c.role}</td>
+                  <td className="px-5 py-3.5 text-slate-600">{c.email}</td>
+                  <td className="px-5 py-3.5 text-slate-600">{c.phone}</td>
+                  <td className="px-5 py-3.5 text-slate-600">{c.active ? 'Yes' : 'No'}</td>
                 </tr>
               ))}
             </tbody>
@@ -141,7 +141,7 @@ export default function Settings() {
         <div className="overflow-x-auto border-t border-slate-100">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-slate-100 text-xs uppercase tracking-wide text-slate-500">
+              <tr className="border-b border-slate-100 text-[11px] uppercase tracking-wider text-slate-400">
                 <th className="px-5 py-3 font-medium">Permission</th>
                 {ROLES.map((role) => (
                   <th key={role} className="px-5 py-3 text-center font-medium">
@@ -152,8 +152,8 @@ export default function Settings() {
             </thead>
             <tbody>
               {PERMISSIONS.map((row) => (
-                <tr key={row.action} className="border-b border-slate-50 last:border-0">
-                  <td className="px-5 py-3 font-medium text-slate-800">{row.action}</td>
+                <tr key={row.action} className="border-b border-slate-100 transition-colors hover:bg-slate-50 last:border-0">
+                  <td className="px-5 py-3.5 font-medium text-slate-800">{row.action}</td>
                   {ROLES.map((role) => (
                     <td key={role} className="px-5 py-3 text-center">
                       <PermissionCell value={row[role]} />
@@ -168,9 +168,9 @@ export default function Settings() {
 
       <Card>
         <CardHeader title="Onboarding checklist" subtitle="Getting the institute set up" />
-        <ul className="space-y-3 px-5 py-4">
+        <ul className="divide-y divide-slate-100 px-5">
           {ONBOARDING.map((item) => (
-            <li key={item.label} className="flex items-center gap-3 text-sm">
+            <li key={item.label} className="flex items-center gap-3 py-3.5 text-sm">
               {item.done ? (
                 <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600" />
               ) : (
@@ -191,9 +191,9 @@ export default function Settings() {
 
       <Card>
         <CardHeader title="Guardrails" subtitle="Governance rules the AI operates under" />
-        <ul className="space-y-2.5 px-5 py-4">
+        <ul className="divide-y divide-slate-100 px-5">
           {GUARDRAILS.map((g) => (
-            <li key={g} className="flex items-start gap-2.5 text-sm text-slate-700">
+            <li key={g} className="flex items-start gap-2.5 py-3.5 text-sm leading-relaxed text-slate-700">
               <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
               {g}
             </li>
@@ -210,7 +210,7 @@ export default function Settings() {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-slate-100 text-xs uppercase tracking-wide text-slate-500">
+              <tr className="border-b border-slate-100 text-[11px] uppercase tracking-wider text-slate-400">
                 <th className="px-5 py-3 font-medium">Time</th>
                 <th className="px-5 py-3 font-medium">Actor</th>
                 <th className="px-5 py-3 font-medium">Action</th>
@@ -219,11 +219,11 @@ export default function Settings() {
             </thead>
             <tbody>
               {(auditLog ?? []).map((e) => (
-                <tr key={e.id} className="border-b border-slate-50 last:border-0">
+                <tr key={e.id} className="border-b border-slate-100 transition-colors hover:bg-slate-50 last:border-0">
                   <td className="whitespace-nowrap px-5 py-3 text-slate-500">{e.time}</td>
                   <td className="whitespace-nowrap px-5 py-3 font-medium text-slate-800">{e.actor}</td>
                   <td className="whitespace-nowrap px-5 py-3 text-slate-700">{e.action}</td>
-                  <td className="px-5 py-3 text-slate-600">{e.detail}</td>
+                  <td className="px-5 py-3.5 text-slate-600">{e.detail}</td>
                 </tr>
               ))}
               {(auditLog ?? []).length === 0 && (

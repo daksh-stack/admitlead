@@ -66,14 +66,14 @@ export default function Demos() {
   ];
 
   return (
-    <div>
-      <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="flex items-center gap-2 text-xl font-bold text-slate-900">
+          <h1 className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-slate-900">
             <CalendarCheck size={22} className="text-emerald-600" />
             Demo Classes
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-[13px] text-slate-500">
             Free demo slots and bookings — all sample data.
           </p>
         </div>
@@ -81,17 +81,17 @@ export default function Demos() {
       </div>
 
       {/* Counts */}
-      <div className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {stats.map((s) => (
-          <Card key={s.label} className="px-5 py-4">
-            <p className="text-xs font-medium text-slate-500">{s.label}</p>
-            <p className="mt-1 text-2xl font-bold text-slate-900">{s.value}</p>
+          <Card key={s.label} className="p-5">
+            <p className="text-[13px] font-medium text-slate-500">{s.label}</p>
+            <p className="mt-1 text-[28px] font-semibold tracking-tight text-slate-900">{s.value}</p>
           </Card>
         ))}
       </div>
 
       {/* Slot grid grouped by date */}
-      <Card className="mb-5">
+      <Card>
         <CardHeader
           title="Available demo slots"
           subtitle="Grouped by date — booking a slot from the Inbox updates the seats here."
@@ -108,7 +108,7 @@ export default function Demos() {
                   return (
                     <div
                       key={slot.id}
-                      className="rounded-xl border border-slate-200 bg-white p-4"
+                      className="rounded-lg border border-slate-200 bg-white p-4 transition-all hover:shadow-md"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <p className="text-sm font-semibold text-slate-900">
@@ -141,13 +141,13 @@ export default function Demos() {
             </div>
           ))}
           {slotsByDate.length === 0 && (
-            <p className="text-sm text-slate-500">No demo slots available.</p>
+            <p className="py-6 text-center text-sm text-slate-500">No demo slots available.</p>
           )}
         </div>
       </Card>
 
       {/* Reminders note */}
-      <div className="mb-5 flex items-start gap-2 rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-800">
+      <div className="flex items-start gap-2 rounded-lg border border-sky-200/70 bg-sky-50 px-4 py-2.5 text-[13px] leading-relaxed text-sky-800">
         <Info size={16} className="mt-0.5 shrink-0" />
         <p>
           Reminders are simulated: 24h and 2h WhatsApp reminders are shown as scheduled in this
@@ -165,7 +165,7 @@ export default function Demos() {
               <select
                 value={courseFilter}
                 onChange={(e) => setCourseFilter(e.target.value)}
-                className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 outline-none focus:border-emerald-500"
+                className="h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-[13px] font-medium text-slate-700 outline-none focus:border-emerald-500"
                 aria-label="Filter by course"
               >
                 <option value="all">All courses</option>
@@ -178,7 +178,7 @@ export default function Demos() {
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value as 'all' | DemoStatus)}
-                className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 outline-none focus:border-emerald-500"
+                className="h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-[13px] font-medium text-slate-700 outline-none focus:border-emerald-500"
                 aria-label="Filter by status"
               >
                 <option value="all">All statuses</option>
@@ -196,7 +196,7 @@ export default function Demos() {
         <div className="overflow-x-auto">
           <table className="w-full min-w-[720px] text-left text-sm">
             <thead>
-              <tr className="border-b border-slate-100 text-xs text-slate-500">
+              <tr className="border-b border-slate-100 text-[11px] uppercase tracking-wider text-slate-400">
                 <th className="px-5 py-3 font-medium">Lead</th>
                 <th className="px-3 py-3 font-medium">Course</th>
                 <th className="px-3 py-3 font-medium">Date</th>
@@ -213,22 +213,22 @@ export default function Demos() {
                 const course = state.courses.find((c) => c.id === booking.courseId);
                 const actionable = booking.status === 'Booked' || booking.status === 'Rescheduled';
                 return (
-                  <tr key={booking.id} className="border-b border-slate-50 hover:bg-slate-50">
-                    <td className="px-5 py-3 font-medium text-slate-900">
+                  <tr key={booking.id} className="border-b border-slate-100 transition-colors hover:bg-slate-50">
+                    <td className="px-5 py-3.5 font-medium text-slate-900">
                       {lead?.name ?? 'Unknown lead'}
                     </td>
-                    <td className="px-3 py-3 text-slate-600">{course?.name ?? booking.courseId}</td>
-                    <td className="px-3 py-3 text-slate-600">{formatSlotDate(booking.date)}</td>
-                    <td className="px-3 py-3 text-slate-600">{booking.time}</td>
-                    <td className="px-3 py-3 text-slate-600">{booking.mode}</td>
-                    <td className="px-3 py-3">
+                    <td className="px-3 py-3.5 text-slate-600">{course?.name ?? booking.courseId}</td>
+                    <td className="px-3 py-3.5 text-slate-600">{formatSlotDate(booking.date)}</td>
+                    <td className="px-3 py-3.5 text-slate-600">{booking.time}</td>
+                    <td className="px-3 py-3.5 text-slate-600">{booking.mode}</td>
+                    <td className="px-3 py-3.5">
                       <span
                         className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset ${STATUS_STYLES[booking.status]}`}
                       >
                         {booking.status}
                       </span>
                     </td>
-                    <td className="px-3 py-3">
+                    <td className="px-3 py-3.5">
                       {booking.remindersSent.length > 0 ? (
                         <span className="flex flex-wrap gap-1">
                           {booking.remindersSent.map((r) => (
@@ -244,7 +244,7 @@ export default function Demos() {
                         <span className="text-xs text-slate-400">No reminders yet</span>
                       )}
                     </td>
-                    <td className="px-5 py-3">
+                    <td className="px-5 py-3.5">
                       {actionable ? (
                         <span className="flex flex-wrap gap-1.5">
                           <Btn
@@ -275,7 +275,7 @@ export default function Demos() {
             </tbody>
           </table>
           {filteredBookings.length === 0 && (
-            <p className="px-5 py-6 text-sm text-slate-500">
+            <p className="px-5 py-10 text-center text-sm text-slate-500">
               No bookings match the selected filters.
             </p>
           )}

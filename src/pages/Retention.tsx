@@ -31,32 +31,32 @@ export default function Retention() {
   const milestones = enrolledStudents.filter((s) => s.milestone);
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Student Success &amp; Retention</h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Student Success &amp; Retention</h1>
+        <p className="mt-1 text-[13px] text-slate-500">
           Early-warning view for enrolled students — attendance, tests and activity. <SampleTag />
         </p>
       </div>
 
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
-        <Card className="p-4">
-          <p className="text-xs font-medium text-slate-500">Enrolled students (sample)</p>
-          <p className="mt-1 text-2xl font-bold text-slate-900">{enrolledStudents.length}</p>
+      <div className="grid grid-cols-2 gap-5 lg:grid-cols-3">
+        <Card className="p-5">
+          <p className="text-[13px] font-medium text-slate-500">Enrolled students (sample)</p>
+          <p className="mt-1 text-[28px] font-semibold tracking-tight text-slate-900">{enrolledStudents.length}</p>
           <div className="mt-1.5">
             <SampleTag />
           </div>
         </Card>
-        <Card className="p-4">
-          <p className="text-xs font-medium text-slate-500">Flagged for intervention</p>
-          <p className="mt-1 text-2xl font-bold text-red-700">{flagged.length}</p>
+        <Card className="p-5">
+          <p className="text-[13px] font-medium text-slate-500">Flagged for intervention</p>
+          <p className="mt-1 text-[28px] font-semibold tracking-tight text-red-700">{flagged.length}</p>
           <div className="mt-1.5">
             <SampleTag />
           </div>
         </Card>
-        <Card className="p-4">
-          <p className="text-xs font-medium text-slate-500">Milestones this period</p>
-          <p className="mt-1 text-2xl font-bold text-emerald-700">{milestones.length}</p>
+        <Card className="p-5">
+          <p className="text-[13px] font-medium text-slate-500">Milestones this period</p>
+          <p className="mt-1 text-[28px] font-semibold tracking-tight text-emerald-700">{milestones.length}</p>
           <div className="mt-1.5">
             <SampleTag />
           </div>
@@ -72,7 +72,7 @@ export default function Retention() {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-slate-100 text-xs uppercase tracking-wide text-slate-500">
+              <tr className="border-b border-slate-100 text-[11px] uppercase tracking-wider text-slate-400">
                 <th className="px-5 py-3 font-medium">Student</th>
                 <th className="px-5 py-3 font-medium">Course</th>
                 <th className="px-5 py-3 font-medium">Attendance</th>
@@ -84,9 +84,9 @@ export default function Retention() {
             <tbody>
               {enrolledStudents.map((s) => (
                 <tr key={s.id} className="border-b border-slate-50 align-top last:border-0">
-                  <td className="px-5 py-3 font-medium text-slate-800">{s.name}</td>
-                  <td className="px-5 py-3 text-slate-600">{s.course}</td>
-                  <td className="min-w-44 px-5 py-3">
+                  <td className="px-5 py-3.5 font-medium text-slate-800">{s.name}</td>
+                  <td className="px-5 py-3.5 text-slate-600">{s.course}</td>
+                  <td className="min-w-44 px-5 py-3.5">
                     <BarRow
                       label={`${s.attendancePct}%`}
                       value={s.attendancePct}
@@ -94,13 +94,13 @@ export default function Retention() {
                       color={s.attendancePct < 75 ? 'bg-red-500' : 'bg-emerald-500'}
                     />
                   </td>
-                  <td className="px-5 py-3 text-right font-semibold text-slate-800">
+                  <td className="px-5 py-3.5 text-right font-semibold text-slate-800">
                     {s.lastTestScore}
                   </td>
-                  <td className="px-5 py-3 text-right text-slate-600">
+                  <td className="px-5 py-3.5 text-right text-slate-600">
                     {s.lastActiveDays === 0 ? 'Today' : `${s.lastActiveDays}d ago`}
                   </td>
-                  <td className="px-5 py-3">
+                  <td className="px-5 py-3.5">
                     <span className="flex flex-wrap gap-1.5">
                       {s.flags.map((f) => (
                         <span
@@ -128,7 +128,7 @@ export default function Retention() {
         </div>
       </Card>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-5 lg:grid-cols-2">
         <Card>
           <CardHeader
             title="Intervention panel"
@@ -174,7 +174,7 @@ export default function Retention() {
               </li>
             ))}
             {flagged.length === 0 && (
-              <li className="px-5 py-6 text-sm text-slate-500">No flagged students in the sample data.</li>
+              <li className="px-5 py-10 text-center text-sm text-slate-500">No flagged students in the sample data.</li>
             )}
           </ul>
         </Card>
@@ -225,7 +225,7 @@ export default function Retention() {
                   </li>
                 ))}
               {enrolledStudents.filter((s) => s.upsell || s.milestone).length === 0 && (
-                <li className="px-5 py-6 text-sm text-slate-500">
+                <li className="px-5 py-10 text-center text-sm text-slate-500">
                   No upsell or milestone suggestions in the sample data.
                 </li>
               )}
@@ -249,7 +249,7 @@ export default function Retention() {
                 </li>
               ))}
               {prepared.length === 0 && (
-                <li className="px-5 py-6 text-sm text-slate-500">
+                <li className="px-5 py-10 text-center text-sm text-slate-500">
                   Nothing prepared yet — use the intervention or milestone buttons.
                 </li>
               )}

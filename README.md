@@ -28,6 +28,17 @@ npm run preview  # serve the production build locally
 
 Requires Node 18+ and npm. No environment variables, no accounts, no keys.
 
+## Design system
+
+The UI follows a single shared design system — see **[DESIGN.md](DESIGN.md)**
+for the full token reference. In short: light premium SaaS look (no gradients,
+no dark mode), one accent (**emerald**; amber/red for status only), slate-50
+page background, `rounded-2xl` cards with the soft `shadow-card` token,
+`px-8 py-8` page shell at `max-w-[1400px]`, Inter typography (page titles
+24–28px semibold, card titles 15px, body 14px, secondary 13px), and shared
+components (`Card`, `CardHeader`, `Btn`, badges, `BarRow`) from
+`src/components/ui.tsx` — pages use those instead of one-off styling.
+
 ## What to show the client (guided pitch flow)
 
 1. **Dashboard (`/`)** — the Chief Admissions Officer's morning view: the
@@ -133,8 +144,9 @@ src/
                         # and intelligence.
 ```
 
-**Design:** white/slate background, emerald-600 primary (WhatsApp-adjacent),
-amber for Hot leads, rounded-xl cards, Inter font. No purple/blue gradients.
+**Design:** slate-50/white background, emerald-600 primary (the single accent),
+amber/red for status only, rounded-2xl cards, Inter font. No gradients.
+Full tokens in DESIGN.md (see "Design system" above).
 
 ## How to upgrade to a real backend
 

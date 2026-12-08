@@ -98,10 +98,10 @@ export default function Advisor() {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">AI Growth Advisor</h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">AI Growth Advisor</h1>
+        <p className="mt-1 text-[13px] text-slate-500">
           Weekly review and plain-language answers over your admissions data.{' '}
           <SampleTag>Simulated</SampleTag>
         </p>
@@ -113,7 +113,7 @@ export default function Advisor() {
           subtitle="Sample narrative for last week"
           right={<SampleTag />}
         />
-        <div className="px-5 py-4">
+        <div className="p-5">
           <p className="flex items-start gap-2 text-sm leading-relaxed text-slate-700">
             <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
             <span>{WEEKLY_REVIEW}</span>
@@ -122,7 +122,7 @@ export default function Advisor() {
       </Card>
 
       <Card className="p-5">
-        <h2 className="flex items-center gap-2 text-sm font-semibold text-slate-900">
+        <h2 className="flex items-center gap-2 text-[15px] font-semibold text-slate-900">
           <Sparkles className="h-4 w-4 text-emerald-600" />
           Ask the advisor
         </h2>
@@ -139,7 +139,7 @@ export default function Advisor() {
               className={`rounded-full px-3 py-1.5 text-xs font-medium transition ${
                 asked === q.label
                   ? 'bg-emerald-600 text-white shadow-sm'
-                  : 'bg-white text-slate-700 ring-1 ring-inset ring-slate-300 hover:bg-slate-50'
+                  : 'bg-white text-slate-700 ring-1 ring-inset ring-slate-200 hover:bg-slate-50'
               }`}
             >
               {q.label}
@@ -155,7 +155,7 @@ export default function Advisor() {
               if (e.key === 'Enter') submit();
             }}
             placeholder="Ask about ROI, JEE enrollments, counselors, forecasts…"
-            className="min-w-64 flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 focus:border-emerald-500 focus:outline-none"
+            className="h-10 min-w-64 flex-1 rounded-lg border border-slate-200 px-3.5 text-sm text-slate-800 focus:border-emerald-500 focus:outline-none"
           />
           <Btn onClick={submit} disabled={!input.trim()}>
             <MessageSquare className="h-4 w-4" />
@@ -164,7 +164,7 @@ export default function Advisor() {
         </div>
 
         {answer && (
-          <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3">
+          <div className="mt-5 rounded-lg bg-slate-50 p-5 ring-1 ring-inset ring-slate-200/60">
             <p className="text-xs font-medium text-emerald-700">
               Simulated answer — computed from sample data
             </p>

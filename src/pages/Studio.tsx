@@ -79,15 +79,15 @@ export default function Studio() {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">AI Content Studio</h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">AI Content Studio</h1>
+        <p className="mt-1 text-[13px] text-slate-500">
           Draft institute content from the approved knowledge base only. <SampleTag>Simulated</SampleTag>
         </p>
       </div>
 
-      <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+      <div className="rounded-lg border border-amber-200/70 bg-amber-50 px-4 py-2.5 text-[13px] leading-relaxed text-amber-800">
         <AlertTriangle className="mr-1.5 inline h-4 w-4 align-[-2px]" />
         AI cannot invent results, ranks, selections or faculty credentials — drafts are built only
         from the approved knowledge base and every factual claim must be institute-approved.
@@ -95,12 +95,12 @@ export default function Studio() {
 
       <Card className="p-5">
         <div className="grid gap-4 sm:grid-cols-2">
-          <label className="block text-sm text-slate-600">
+          <label className="block text-[13px] font-medium text-slate-600">
             Content type
             <select
               value={contentType}
               onChange={(e) => setContentType(e.target.value as ContentType)}
-              className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 focus:border-emerald-500 focus:outline-none"
+              className="mt-1 block h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 focus:border-emerald-500 focus:outline-none"
             >
               {CONTENT_TYPES.map((t) => (
                 <option key={t} value={t}>
@@ -109,12 +109,12 @@ export default function Studio() {
               ))}
             </select>
           </label>
-          <label className="block text-sm text-slate-600">
+          <label className="block text-[13px] font-medium text-slate-600">
             Course
             <select
               value={course?.id ?? ''}
               onChange={(e) => setCourseId(e.target.value)}
-              className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 focus:border-emerald-500 focus:outline-none"
+              className="mt-1 block h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 focus:border-emerald-500 focus:outline-none"
             >
               {state.courses.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -136,7 +136,7 @@ export default function Studio() {
         </div>
 
         {draftText && (
-          <div className="mt-4">
+          <div className="mt-5 rounded-lg bg-slate-50 p-5 ring-1 ring-inset ring-slate-200/60">
             <label className="block text-sm font-medium text-slate-700" htmlFor="studio-draft">
               Draft (editable before saving)
             </label>
@@ -145,7 +145,7 @@ export default function Studio() {
               value={draftText}
               onChange={(e) => setDraftText(e.target.value)}
               rows={6}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 focus:border-emerald-500 focus:outline-none"
+              className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm leading-relaxed text-slate-800 focus:border-emerald-500 focus:outline-none"
             />
             <div className="mt-3 flex flex-wrap items-center gap-3">
               <Btn onClick={saveDraft}>
@@ -168,7 +168,7 @@ export default function Studio() {
         />
         <ul className="divide-y divide-slate-100">
           {state.contentDrafts.map((d) => (
-            <li key={d.id} className="px-5 py-4">
+            <li key={d.id} className="px-5 py-5">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-sm font-semibold text-slate-900">{d.type}</span>
                 <span className="text-xs text-slate-500">
@@ -198,7 +198,7 @@ export default function Studio() {
             </li>
           ))}
           {state.contentDrafts.length === 0 && (
-            <li className="px-5 py-6 text-sm text-slate-500">
+            <li className="px-5 py-10 text-center text-sm text-slate-500">
               No drafts saved yet — generate one above and save it.
             </li>
           )}

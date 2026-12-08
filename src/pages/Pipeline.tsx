@@ -36,9 +36,6 @@ export default function Pipeline() {
   // id of the lead currently being dragged (also carried in dataTransfer).
   const [draggedId, setDraggedId] = useState<string | null>(null);
 
-  const counselorName = (id: string) =>
-    state.counselors.find((c) => c.id === id)?.name ?? 'Unassigned';
-
   // Apply the three top filters, then group by stage.
   const visibleLeads = useMemo(
     () =>
@@ -63,14 +60,14 @@ export default function Pipeline() {
   };
 
   const selectClass =
-    'rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm text-slate-700 shadow-sm focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500';
+    'h-9 rounded-lg border border-slate-300 bg-white px-2.5 text-sm text-slate-700 shadow-sm transition focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500';
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       {/* Heading */}
       <div>
-        <h1 className="text-xl font-bold text-slate-900">Pipeline</h1>
-        <p className="mt-0.5 text-sm text-slate-500">
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Pipeline</h1>
+        <p className="mt-1 text-[13px] text-slate-500">
           Drag a card between stages, or use its “Move to” menu. Moves are saved to the demo
           store instantly.
         </p>
@@ -123,25 +120,25 @@ export default function Pipeline() {
             ))}
           </select>
         </label>
-        <span className="ml-auto text-sm text-slate-500">
+        <span className="ml-auto text-[13px] text-slate-500">
           {visibleLeads.length} of {state.leads.length} leads shown
         </span>
       </div>
 
       {/* Kanban columns — horizontal scroll, one column per stage */}
-      <div className="flex items-start gap-3 overflow-x-auto pb-3">
+      <div className="flex items-start gap-4 overflow-x-auto pb-3">
         {STAGES.map((stage) => {
           const leads = visibleLeads.filter((l) => l.stage === stage);
           return (
             <div
               key={stage}
-              className="w-64 shrink-0 rounded-xl bg-slate-100 p-2"
+              className="min-w-[280px] shrink-0 rounded-xl bg-slate-100 p-3"
               onDragOver={(e) => e.preventDefault()}
               onDrop={(e) => onDrop(e, stage)}
             >
               {/* Column header with count */}
-              <div className="flex items-center justify-between px-2 pb-2 pt-1">
-                <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-600">
+              <div className="flex items-center justify-between px-1 pb-3 pt-1">
+                <h2 className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                   {stage}
                 </h2>
                 <span className="rounded-full bg-white px-2 py-0.5 text-xs font-semibold text-slate-600 ring-1 ring-inset ring-slate-200">
@@ -149,11 +146,11 @@ export default function Pipeline() {
                 </span>
               </div>
 
-              <div className="space-y-2">
+              <div className="space-y-3">
                 {leads.map((lead) => (
                   <Card
                     key={lead.id}
-                    className="cursor-grab p-3 active:cursor-grabbing"
+                    className="cursor-grab p-4 transition-all hover:shadow-md active:cursor-grabbing"
                   >
                     {/* Draggable wrapper: the card itself is the drag source. */}
                     <div
@@ -175,19 +172,17 @@ export default function Pipeline() {
                         </Link>
                         <GripVertical size={15} className="shrink-0 text-slate-300" />
                       </div>
-                      <div className="mt-1.5">
+                      <div className="mt-2">
                         <CategoryBadge category={lead.category} score={lead.score} />
                       </div>
-                      <p className="mt-2 text-xs text-slate-600">{lead.course}</p>
-                      <p className="text-xs text-slate-500">
-                        {lead.source} · {counselorName(lead.counselorId)}
+                      <p className="mt-2.5 truncate text-[13px] text-slate-500">
+                        {lead.course} · {lead.source}
                       </p>
-                      <p className="mt-0.5 text-xs text-slate-500">{lead.phone}</p>
-                      {/* Fallback stage move (touch / keyboard friendly). */}
-                      <label className="mt-2.5 block">
+                      {/* Fallback stage move (touch / keyboard friendly) — subtle ghost control. */}
+                      <label className="mt-3 block">
                         <span className="sr-only">Move {lead.name} to stage</span>
                         <select
-                          className="w-full rounded-lg border border-slate-200 bg-slate-50 px-2 py-1.5 text-xs text-slate-600 focus:border-emerald-500 focus:outline-none"
+                          className="w-full rounded-lg bg-transparent px-2 py-1.5 text-xs text-slate-500 opacity-70 transition hover:bg-slate-50 hover:opacity-100 focus:border-emerald-500 focus:outline-none focus:opacity-100"
                           value={lead.stage}
                           onChange={(e) =>
                             moveLead(lead.id, e.target.value as PipelineStage)
@@ -207,7 +202,7 @@ export default function Pipeline() {
                   </Card>
                 ))}
                 {leads.length === 0 && (
-                  <p className="rounded-lg border border-dashed border-slate-300 px-3 py-4 text-center text-xs text-slate-400">
+                  <p className="rounded-lg border border-dashed border-slate-300 px-3 py-5 text-center text-xs text-slate-400">
                     No leads here
                   </p>
                 )}

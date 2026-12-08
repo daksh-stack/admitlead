@@ -12,7 +12,6 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
-  Bot,
   CalendarCheck,
   Check,
   Flame,
@@ -77,17 +76,17 @@ function KpiCard({
   icon: ReactNode;
 }) {
   return (
-    <Card className="p-4">
+    <Card className="p-6 transition-all hover:shadow-md">
       <div className="flex items-start justify-between gap-2">
-        <p className="text-xs font-medium text-slate-500">{label}</p>
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
+        <p className="text-[13px] font-medium text-slate-500">{label}</p>
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
           {icon}
         </span>
       </div>
-      <p className="mt-1 text-2xl font-bold text-slate-900">{value}</p>
-      <div className="mt-1.5 flex items-center gap-2">
+      <p className="mt-2 text-[28px] font-semibold leading-none tracking-tight text-slate-900">{value}</p>
+      <div className="mt-3 flex items-center gap-2">
         <SampleTag />
-        <span className="text-[11px] text-slate-500">{sub}</span>
+        <span className="text-[13px] text-slate-500">{sub}</span>
       </div>
     </Card>
   );
@@ -182,57 +181,76 @@ export default function Dashboard() {
   const maxFunnel = Math.max(...funnel.map((f) => f.count));
   const maxSource = Math.max(...leadsBySource.map((s) => s.count));
 
+  const todayLabel = new Date().toLocaleDateString('en-IN', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
+
   return (
-    <div className="space-y-6">
-      {/* Page heading */}
-      <div>
-        <h1 className="text-xl font-bold text-slate-900">Dashboard</h1>
-        <p className="mt-0.5 text-sm font-medium text-emerald-700">
-          The AI Chief Admissions Officer for coaching institutes
-        </p>
-        <p className="mt-0.5 text-sm text-slate-500">
-          How AdmitAI is handling admissions for Apex NEET Academy — all figures are sample data.
-        </p>
+    <div className="space-y-8">
+      {/* Slim header row: title + date + primary action */}
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Dashboard</h1>
+          <p className="mt-1 text-[13px] text-slate-500">
+            The AI Chief Admissions Officer for Apex NEET Academy — all figures are sample data.
+          </p>
+        </div>
+        <div className="flex items-center gap-4">
+          <span className="hidden text-[13px] text-slate-500 sm:block">{todayLabel}</span>
+          <button
+            type="button"
+            onClick={openExecuteModal}
+            className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-emerald-600 px-4 text-sm font-medium text-white shadow-sm transition hover:bg-emerald-700"
+          >
+            <Zap size={18} /> Execute recommendations
+          </button>
+        </div>
       </div>
 
-      {/* Growth loop strip */}
-      <div className="flex flex-wrap items-center gap-1.5">
+      {/* Growth loop — slim horizontal stepper */}
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-2 px-1">
         {GROWTH_LOOP.map((step, i) => (
-          <span key={step} className="flex items-center gap-1.5">
-            <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-200">
+          <span key={step} className="flex items-center gap-2">
+            <span className="flex items-center gap-1.5 text-[13px] font-medium text-slate-600">
+              <span className="h-2 w-2 rounded-full bg-emerald-600" />
               {step}
             </span>
             {i < GROWTH_LOOP.length - 1 && <ArrowRight size={13} className="text-slate-300" />}
           </span>
         ))}
-        <SampleTag />
+        <span className="ml-2">
+          <SampleTag />
+        </span>
       </div>
 
       {/* God Mode — today's revenue opportunity */}
-      <Card className="border-emerald-200">
-        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 px-5 py-4">
+      <Card className="transition-all hover:shadow-md">
+        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 px-6 py-5">
           <div>
-            <h2 className="flex items-center gap-2 text-sm font-semibold text-slate-900">
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-600 text-white">
-                <Zap size={15} />
+            <h2 className="flex items-center gap-2 text-[15px] font-semibold text-slate-900">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-600 text-white">
+                <Zap size={18} />
               </span>
               God Mode — Today&apos;s revenue opportunity
             </h2>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-[13px] text-slate-500">
               Computed live from the sample leads by the intelligence layer (simulated).
             </p>
           </div>
           <SampleTag />
         </div>
-        <div className="px-5 py-4">
-          <p className="text-3xl font-bold text-slate-900">
+        <div className="px-6 py-6">
+          <p className="text-3xl font-semibold tracking-tight text-slate-900">
             {formatINR(revenueOpportunity)}{' '}
             <span className="text-sm font-medium text-slate-400">(sample)</span>
           </p>
-          <p className="mt-0.5 text-xs text-slate-500">
+          <p className="mt-1 text-[13px] text-slate-500">
             Total expected value of the next-best actions for every open, non-opted-out lead.
           </p>
-          <ul className="mt-4 space-y-2 text-sm text-slate-700">
+          <ul className="mt-6 grid gap-x-8 gap-y-4 text-sm text-slate-700 lg:grid-cols-2">
             <li className="flex gap-2">
               <Flame size={15} className="mt-0.5 shrink-0 text-red-500" />
               <span>
@@ -288,13 +306,6 @@ export default function Dashboard() {
               </li>
             )}
           </ul>
-          <button
-            type="button"
-            onClick={openExecuteModal}
-            className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-emerald-700"
-          >
-            <Zap size={15} /> Execute recommendations
-          </button>
         </div>
       </Card>
 
@@ -332,7 +343,7 @@ export default function Dashboard() {
               {prepared
                 .filter((p) => p.status !== 'removed')
                 .map((p) => (
-                  <li key={p.id} className="px-5 py-3">
+                  <li key={p.id} className="px-6 py-3.5">
                     <p className="text-sm font-medium text-slate-800">{p.title}</p>
                     <p className="mt-0.5 text-xs text-slate-500">{p.detail}</p>
                     {p.status === 'approved' ? (
@@ -373,8 +384,8 @@ export default function Dashboard() {
       )}
 
       {/* Hot-leads strip */}
-      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3">
-        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-red-600 text-white">
+      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-white px-5 py-3.5 shadow-sm">
+        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-red-50 text-red-600">
           <Flame size={18} />
         </span>
         <p className="text-sm text-slate-800">
@@ -390,67 +401,81 @@ export default function Dashboard() {
         </Link>
       </div>
 
-      {/* KPI cards — values straight from dashboardKpis (sample) */}
+      {/* KPI cards — the 4 headline numbers */}
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         <KpiCard
           label="Total enquiries"
           value={String(dashboardKpis.totalEnquiries)}
           sub="This period"
-          icon={<Users size={17} />}
-        />
-        <KpiCard
-          label="First-response time"
-          value={`${dashboardKpis.firstResponseSeconds}s`}
-          sub="AI replies instantly"
-          icon={<Timer size={17} />}
+          icon={<Users size={18} />}
         />
         <KpiCard
           label="Demos booked"
           value={String(dashboardKpis.demosBooked)}
           sub="Via WhatsApp AI"
-          icon={<CalendarCheck size={17} />}
-        />
-        <KpiCard
-          label="Demo attendance"
-          value={`${dashboardKpis.demoAttendancePct}%`}
-          sub="Of demos booked"
-          icon={<GraduationCap size={17} />}
+          icon={<CalendarCheck size={18} />}
         />
         <KpiCard
           label="Enrollments"
           value={String(dashboardKpis.enrollments)}
           sub="From AI-handled leads"
-          icon={<TrendingUp size={17} />}
+          icon={<TrendingUp size={18} />}
         />
         <KpiCard
           label="Enquiry → enrollment"
           value={`${dashboardKpis.conversionPct}%`}
           sub="Conversion rate"
-          icon={<TrendingUp size={17} />}
-        />
-        <KpiCard
-          label="Counselor hours saved"
-          value={`${dashboardKpis.counselorHoursSaved}h`}
-          sub="By AI handling chats"
-          icon={<Bot size={17} />}
-        />
-        <KpiCard
-          label="AI-handled chats"
-          value={`${dashboardKpis.aiHandledPct}%`}
-          sub={`${dashboardKpis.humanHandoffPct}% handed to humans`}
-          icon={<Bot size={17} />}
+          icon={<TrendingUp size={18} />}
         />
       </div>
 
+      {/* Secondary stats — one compact strip */}
+      <Card className="px-6 py-4">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <span className="flex items-baseline gap-2">
+            <span className="text-[15px] font-semibold text-slate-900">
+              {dashboardKpis.firstResponseSeconds}s
+            </span>
+            <span className="text-[13px] text-slate-500">First-response time · AI replies instantly</span>
+          </span>
+          <span className="hidden h-8 w-px bg-slate-100 sm:block" />
+          <span className="flex items-baseline gap-2">
+            <span className="text-[15px] font-semibold text-slate-900">
+              {dashboardKpis.demoAttendancePct}%
+            </span>
+            <span className="text-[13px] text-slate-500">Demo attendance · of demos booked</span>
+          </span>
+          <span className="hidden h-8 w-px bg-slate-100 sm:block" />
+          <span className="flex items-baseline gap-2">
+            <span className="text-[15px] font-semibold text-slate-900">
+              {dashboardKpis.counselorHoursSaved}h
+            </span>
+            <span className="text-[13px] text-slate-500">Counselor hours saved · by AI handling chats</span>
+          </span>
+          <span className="hidden h-8 w-px bg-slate-100 sm:block" />
+          <span className="flex items-baseline gap-2">
+            <span className="text-[15px] font-semibold text-slate-900">
+              {dashboardKpis.aiHandledPct}%
+            </span>
+            <span className="text-[13px] text-slate-500">
+              AI-handled chats · {dashboardKpis.humanHandoffPct}% handed to humans
+            </span>
+          </span>
+          <span className="ml-auto">
+            <SampleTag />
+          </span>
+        </div>
+      </Card>
+
       {/* Funnel + leads by source */}
-      <div className="grid gap-4 lg:grid-cols-2">
-        <Card>
+      <div className="grid gap-6 lg:grid-cols-2">
+        <Card className="transition-all hover:shadow-md">
           <CardHeader
             title="Admission funnel"
             subtitle="Enquiry → enrollment"
             right={<SampleTag />}
           />
-          <div className="space-y-3 px-5 py-4">
+          <div className="space-y-3.5 px-6 py-5">
             {funnel.map((step) => (
               <BarRow
                 key={step.stage}
@@ -461,13 +486,13 @@ export default function Dashboard() {
             ))}
           </div>
         </Card>
-        <Card>
+        <Card className="transition-all hover:shadow-md">
           <CardHeader
             title="Leads by source"
             subtitle="Where enquiries come from"
             right={<SampleTag />}
           />
-          <div className="space-y-3 px-5 py-4">
+          <div className="space-y-3.5 px-6 py-5">
             {leadsBySource.map((s) => (
               <BarRow
                 key={s.source}
@@ -482,7 +507,7 @@ export default function Dashboard() {
       </div>
 
       {/* Priority actions + recent activity */}
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-6 lg:grid-cols-2">
         <Card>
           <CardHeader
             title="Today's priority actions"
@@ -494,7 +519,7 @@ export default function Dashboard() {
               <li key={lead.id}>
                 <Link
                   to={`/leads/${lead.id}`}
-                  className="flex items-start gap-3 px-5 py-3 transition hover:bg-slate-50"
+                  className="flex items-start gap-3 px-6 py-3.5 transition hover:bg-slate-50"
                 >
                   <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
                     <Phone size={15} />
@@ -529,8 +554,8 @@ export default function Dashboard() {
             right={<SampleTag />}
           />
           <ul className="divide-y divide-slate-100">
-            {recentActivity.map((a) => (
-              <li key={a.id} className="flex items-start gap-3 px-5 py-3">
+            {recentActivity.slice(0, 6).map((a) => (
+              <li key={a.id} className="flex items-start gap-3 px-6 py-3.5">
                 <span className="w-16 shrink-0 pt-0.5 text-[11px] font-medium text-slate-400">
                   {a.time}
                 </span>
@@ -551,20 +576,20 @@ export default function Dashboard() {
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-slate-100 text-left text-xs text-slate-500">
-                <th className="px-5 py-3 font-medium">Course</th>
-                <th className="px-5 py-3 text-right font-medium">Enquiries</th>
-                <th className="px-5 py-3 text-right font-medium">Demos</th>
-                <th className="px-5 py-3 text-right font-medium">Enrolled</th>
+              <tr className="border-b border-slate-100 text-left text-[11px] uppercase tracking-wider text-slate-400">
+                <th className="px-6 py-3.5 font-medium">Course</th>
+                <th className="px-6 py-3.5 text-right font-medium">Enquiries</th>
+                <th className="px-6 py-3.5 text-right font-medium">Demos</th>
+                <th className="px-6 py-3.5 text-right font-medium">Enrolled</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
               {coursePerformance.map((row) => (
-                <tr key={row.course}>
-                  <td className="px-5 py-3 font-medium text-slate-900">{row.course}</td>
-                  <td className="px-5 py-3 text-right text-slate-700">{row.enquiries}</td>
-                  <td className="px-5 py-3 text-right text-slate-700">{row.demos}</td>
-                  <td className="px-5 py-3 text-right font-semibold text-emerald-700">
+                <tr key={row.course} className="transition hover:bg-slate-50">
+                  <td className="px-6 py-3.5 font-medium text-slate-900">{row.course}</td>
+                  <td className="px-6 py-3.5 text-right text-slate-700">{row.enquiries}</td>
+                  <td className="px-6 py-3.5 text-right text-slate-700">{row.demos}</td>
+                  <td className="px-6 py-3.5 text-right font-semibold text-emerald-700">
                     {row.enrolled}
                   </td>
                 </tr>

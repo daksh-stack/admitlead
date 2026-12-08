@@ -2,15 +2,52 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  @apply bg-slate-100 text-slate-800 antialiased;
+html {
+  scroll-behavior: smooth;
 }
 
-/* WhatsApp-style chat background pattern (subtle dots, no image) */
+body {
+  @apply bg-slate-50 text-slate-800 antialiased;
+  background-color: #f8fafc;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: #d1fae5; /* emerald-100 */
+  color: #065f46; /* emerald-800 */
+}
+
+/* Global thin slate scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/*
+ * Chat background (Inbox) — kept very light: slate-50 with a faint,
+ * low-contrast dot pattern so conversations sit on a calm surface.
+ */
 .chat-bg {
-  background-color: #efeae2;
-  background-image: radial-gradient(#d5cfc4 1px, transparent 1px);
-  background-size: 18px 18px;
+  background-color: #f8fafc;
+  background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+  background-size: 22px 22px;
 }
 
 /* Thin scrollbars for chat panes */
@@ -21,4 +58,17 @@ body {
 .nice-scroll::-webkit-scrollbar-thumb {
   background: #cbd5e1;
   border-radius: 9999px;
+}
+
+/* Subtle hover lift for interactive cards */
+.card-hover {
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+.card-hover:hover {
+  box-shadow:
+    0 4px 12px rgb(15 23 42 / 0.06),
+    0 2px 4px rgb(15 23 42 / 0.04);
 }

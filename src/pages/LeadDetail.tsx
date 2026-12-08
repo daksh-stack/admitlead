@@ -137,7 +137,7 @@ export default function LeadDetail() {
   ];
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       {/* Back link */}
       <Link
         to="/pipeline"
@@ -145,13 +145,12 @@ export default function LeadDetail() {
       >
         <ArrowLeft size={15} /> Back to pipeline
       </Link>
-
       {/* Header card */}
-      <Card className="p-5">
+      <Card className="p-6 transition-all hover:shadow-md">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-xl font-bold text-slate-900">{lead.name}</h1>
+              <h1 className="text-2xl font-semibold tracking-tight text-slate-900">{lead.name}</h1>
               <CategoryBadge category={lead.category} score={lead.score} />
               <StagePill stage={lead.stage} />
               {/* Consent / opt-out badge — opted-out leads must never be messaged. */}
@@ -185,7 +184,7 @@ export default function LeadDetail() {
           </div>
           <div className="text-right">
             <p className="text-xs font-medium text-slate-500">Lead score</p>
-            <p className="text-3xl font-bold text-slate-900">
+            <p className="text-[28px] font-semibold tracking-tight text-slate-900">
               {lead.score}
               <span className="text-base font-medium text-slate-400"> / 100</span>
             </p>
@@ -194,10 +193,10 @@ export default function LeadDetail() {
         </div>
 
         {/* Profile fields */}
-        <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-slate-100 pt-4 sm:grid-cols-3 lg:grid-cols-4">
+        <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-slate-100 pt-5 sm:grid-cols-3 lg:grid-cols-4">
           {profile.map(([label, value]) => (
             <div key={label}>
-              <dt className="text-[11px] font-medium uppercase tracking-wide text-slate-400">
+              <dt className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
                 {label}
               </dt>
               <dd className="mt-0.5 text-sm text-slate-800">{value}</dd>
@@ -205,15 +204,17 @@ export default function LeadDetail() {
           ))}
         </dl>
       </Card>
-
-      {/* Deep Student Intelligence Profile (simulated) */}
-      <Card>
+      {/* Two-column layout: main content + right rail */}
+      <div className="grid items-start gap-6 lg:grid-cols-3">
+        <div className="space-y-6 lg:col-span-2">
+        {/* Deep Student Intelligence Profile (simulated) */}
+        <Card>
         <CardHeader
           title="Deep Student Intelligence Profile (simulated)"
           subtitle="Signals inferred by the intelligence layer from this lead's sample activity"
           right={<SampleTag>Simulated</SampleTag>}
         />
-        <div className="grid gap-5 px-5 py-4 lg:grid-cols-3">
+        <div className="grid gap-6 px-6 py-5 lg:grid-cols-3">
           <dl className="grid grid-cols-2 gap-x-4 gap-y-3 lg:col-span-2">
             {(
               [
@@ -235,7 +236,7 @@ export default function LeadDetail() {
               ] as Array<[string, string]>
             ).map(([label, value]) => (
               <div key={label}>
-                <dt className="text-[11px] font-medium uppercase tracking-wide text-slate-400">
+                <dt className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
                   {label}
                 </dt>
                 <dd className="mt-0.5 text-sm text-slate-800">{value}</dd>
@@ -244,11 +245,11 @@ export default function LeadDetail() {
           </dl>
           <div className="space-y-4">
             <div>
-              <p className="text-xs font-medium text-slate-500">Conversion probability (simulated)</p>
-              <p className="mt-0.5 text-3xl font-bold text-slate-900">
+              <p className="text-[13px] font-medium text-slate-500">Conversion probability (simulated)</p>
+              <p className="mt-1 text-[28px] font-semibold tracking-tight text-slate-900">
                 {Math.round(intel.conversionProbability)}%
               </p>
-              <div className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-slate-100">
+              <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-100">
                 <div
                   className="h-full rounded-full bg-emerald-500"
                   style={{ width: `${Math.min(100, Math.max(0, intel.conversionProbability))}%` }}
@@ -256,11 +257,11 @@ export default function LeadDetail() {
               </div>
             </div>
             <div>
-              <p className="text-xs font-medium text-slate-500">Engagement score</p>
+              <p className="text-[13px] font-medium text-slate-500">Engagement score</p>
               <p className="mt-0.5 text-sm font-semibold text-slate-900">
                 {signals.engagementScore} / 100
               </p>
-              <div className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-slate-100">
+              <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-100">
                 <div
                   className="h-full rounded-full bg-emerald-500"
                   style={{ width: `${Math.min(100, Math.max(0, signals.engagementScore))}%` }}
@@ -268,7 +269,7 @@ export default function LeadDetail() {
               </div>
             </div>
             <p className="flex items-center gap-2 text-sm">
-              <span className="text-xs font-medium text-slate-500">Risk level</span>
+              <span className="text-[13px] font-medium text-slate-500">Risk level</span>
               <span
                 className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold ring-1 ring-inset ${riskStyles[intel.riskLevel]}`}
               >
@@ -277,7 +278,7 @@ export default function LeadDetail() {
             </p>
           </div>
         </div>
-        <div className="space-y-3 border-t border-slate-100 px-5 py-4">
+        <div className="space-y-4 border-t border-slate-100 px-6 py-5">
           <div>
             <p className="mb-1.5 text-xs font-medium uppercase tracking-wide text-slate-400">
               Objections detected (sample)
@@ -304,80 +305,7 @@ export default function LeadDetail() {
             <span className="font-semibold">Recommended pitch angle:</span> {intel.recommendedPitchAngle}
           </p>
         </div>
-      </Card>
-
-      <div className="grid gap-5 lg:grid-cols-2">
-        {/* Fee & offer intelligence */}
-        <Card>
-          <CardHeader
-            title="Fee & offer intelligence"
-            subtitle="Simulated advice — never auto-sent"
-            right={<SampleTag>Simulated</SampleTag>}
-          />
-          <div className="space-y-3 px-5 py-4">
-            <p className="text-sm font-semibold text-slate-900">{feeAdvice.recommendation}</p>
-            <p className="text-sm text-slate-600">{feeAdvice.rationale}</p>
-            {feeAdvice.requiresApproval && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-red-50 px-2 py-0.5 text-xs font-semibold text-red-700 ring-1 ring-inset ring-red-200">
-                <ShieldAlert size={12} /> Owner approval required
-              </span>
-            )}
-          </div>
         </Card>
-
-        {/* Counselor Copilot (simulated) */}
-        <Card>
-          <CardHeader
-            title="Counselor Copilot (simulated)"
-            subtitle="Drafts for the counselor — nothing is sent automatically"
-            right={<SampleTag>Simulated</SampleTag>}
-          />
-          <div className="space-y-4 px-5 py-4 text-sm">
-            <p className="text-slate-700">
-              <span className="font-semibold text-slate-900">Summary:</span> {lead.name} is a{' '}
-              {lead.category} {lead.course} lead ({personaLabel.toLowerCase()}) at stage “
-              {lead.stage}” — {Math.round(intel.conversionProbability)}% simulated conversion
-              probability, {intel.riskLevel.toLowerCase()} risk, best reached in{' '}
-              {intel.bestContactWindow}.
-            </p>
-            <div>
-              <div className="mb-1 flex items-center justify-between gap-2">
-                <p className="text-xs font-medium uppercase tracking-wide text-slate-400">
-                  Suggested reply
-                </p>
-                <button
-                  type="button"
-                  onClick={copyReply}
-                  className="inline-flex items-center gap-1 rounded-lg bg-white px-2 py-1 text-xs font-medium text-slate-600 ring-1 ring-inset ring-slate-300 hover:bg-slate-50"
-                >
-                  {copied ? <Check size={12} /> : <Copy size={12} />}
-                  {copied ? 'Copied' : 'Copy'}
-                </button>
-              </div>
-              <p className="rounded-lg bg-emerald-50 px-3 py-2 text-slate-700">{suggestedReply}</p>
-            </div>
-            <p className="text-slate-700">
-              <span className="font-semibold text-slate-900">Objection-handling tip:</span>{' '}
-              {objectionTip}
-            </p>
-            <p className="text-slate-700">
-              <span className="font-semibold text-slate-900">Auto call-notes summary:</span>{' '}
-              {callNotesSummary}
-            </p>
-            <div>
-              <p className="mb-1 text-xs font-medium uppercase tracking-wide text-slate-400">
-                Follow-up draft
-              </p>
-              <p className="rounded-lg bg-slate-50 px-3 py-2 text-slate-700">{followUpDraft}</p>
-            </div>
-            <p className="flex items-center gap-1.5 text-xs text-slate-400">
-              <Sparkles size={13} /> All copilot content is simulated/sample for this demo.
-            </p>
-          </div>
-        </Card>
-      </div>
-
-      <div className="grid gap-5 lg:grid-cols-2">
         {/* Score breakdown + PRD scoring table */}
         <Card>
           <CardHeader
@@ -385,9 +313,9 @@ export default function LeadDetail() {
             subtitle="Which signals built this score (PRD §8.6)"
             right={<SampleTag />}
           />
-          <div className="space-y-4 px-5 py-4">
+          <div className="space-y-5 px-6 py-5">
             <div>
-              <p className="mb-2 text-xs font-medium uppercase tracking-wide text-slate-400">
+              <p className="mb-2 text-[11px] font-medium uppercase tracking-wider text-slate-400">
                 Signals on this lead
               </p>
               {lead.scoreSignals.length > 0 ? (
@@ -404,7 +332,7 @@ export default function LeadDetail() {
               )}
             </div>
             <div>
-              <p className="mb-2 text-xs font-medium uppercase tracking-wide text-slate-400">
+              <p className="mb-2 text-[11px] font-medium uppercase tracking-wider text-slate-400">
                 Scoring table (reference)
               </p>
               <table className="w-full text-sm">
@@ -422,11 +350,10 @@ export default function LeadDetail() {
             </div>
           </div>
         </Card>
-
         {/* Timeline */}
         <Card>
           <CardHeader title="Timeline" subtitle="Newest first" right={<SampleTag />} />
-          <ul className="space-y-3 px-5 py-4">
+          <ul className="space-y-4 px-6 py-5">
             {events.map((e) => (
               <li key={e.id} className="flex gap-3">
                 <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-emerald-500" />
@@ -443,10 +370,8 @@ export default function LeadDetail() {
             )}
           </ul>
         </Card>
-      </div>
-
-      {/* Conversation — WhatsApp-style bubbles */}
-      <Card>
+        {/* Conversation — WhatsApp-style bubbles */}
+        <Card>
         <CardHeader
           title="WhatsApp conversation"
           subtitle={
@@ -458,7 +383,7 @@ export default function LeadDetail() {
           }
           right={<SampleTag />}
         />
-        <div className="space-y-3 bg-slate-50 px-5 py-4">
+        <div className="space-y-4 bg-slate-50 px-6 py-5">
           {conversation ? (
             conversation.messages.map((m) => {
               const outbound = m.direction === 'outbound';
@@ -505,13 +430,11 @@ export default function LeadDetail() {
             </p>
           )}
         </div>
-      </Card>
-
-      <div className="grid gap-5 lg:grid-cols-2">
+        </Card>
         {/* Notes */}
         <Card>
           <CardHeader title="Notes" subtitle="Saved to this lead" right={<SampleTag />} />
-          <div className="space-y-4 px-5 py-4">
+          <div className="space-y-5 px-6 py-5">
             {lead.notes.length > 0 ? (
               <ul className="space-y-2">
                 {lead.notes.map((n, i) => (
@@ -543,11 +466,79 @@ export default function LeadDetail() {
             </div>
           </div>
         </Card>
-
+        </div>
+        <div className="space-y-6 lg:col-span-1 lg:sticky lg:top-6">
+        {/* Counselor Copilot (simulated) */}
+        <Card>
+          <CardHeader
+            title="Counselor Copilot (simulated)"
+            subtitle="Drafts for the counselor — nothing is sent automatically"
+            right={<SampleTag>Simulated</SampleTag>}
+          />
+          <div className="space-y-5 px-6 py-5 text-sm">
+            <p className="text-slate-700">
+              <span className="font-semibold text-slate-900">Summary:</span> {lead.name} is a{' '}
+              {lead.category} {lead.course} lead ({personaLabel.toLowerCase()}) at stage “
+              {lead.stage}” — {Math.round(intel.conversionProbability)}% simulated conversion
+              probability, {intel.riskLevel.toLowerCase()} risk, best reached in{' '}
+              {intel.bestContactWindow}.
+            </p>
+            <div>
+              <div className="mb-1 flex items-center justify-between gap-2">
+                <p className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
+                  Suggested reply
+                </p>
+                <button
+                  type="button"
+                  onClick={copyReply}
+                  className="inline-flex items-center gap-1 rounded-lg bg-white px-2 py-1 text-xs font-medium text-slate-600 ring-1 ring-inset ring-slate-300 hover:bg-slate-50"
+                >
+                  {copied ? <Check size={12} /> : <Copy size={12} />}
+                  {copied ? 'Copied' : 'Copy'}
+                </button>
+              </div>
+              <p className="rounded-lg bg-emerald-50 px-3 py-2 text-slate-700">{suggestedReply}</p>
+            </div>
+            <p className="text-slate-700">
+              <span className="font-semibold text-slate-900">Objection-handling tip:</span>{' '}
+              {objectionTip}
+            </p>
+            <p className="text-slate-700">
+              <span className="font-semibold text-slate-900">Auto call-notes summary:</span>{' '}
+              {callNotesSummary}
+            </p>
+            <div>
+              <p className="mb-1 text-[11px] font-medium uppercase tracking-wider text-slate-400">
+                Follow-up draft
+              </p>
+              <p className="rounded-lg bg-slate-50 px-3 py-2 text-slate-700">{followUpDraft}</p>
+            </div>
+            <p className="flex items-center gap-1.5 text-xs text-slate-400">
+              <Sparkles size={13} /> All copilot content is simulated/sample for this demo.
+            </p>
+          </div>
+        </Card>
+        {/* Fee & offer intelligence */}
+        <Card>
+          <CardHeader
+            title="Fee & offer intelligence"
+            subtitle="Simulated advice — never auto-sent"
+            right={<SampleTag>Simulated</SampleTag>}
+          />
+          <div className="space-y-4 px-6 py-5">
+            <p className="text-sm font-semibold text-slate-900">{feeAdvice.recommendation}</p>
+            <p className="text-sm text-slate-600">{feeAdvice.rationale}</p>
+            {feeAdvice.requiresApproval && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-red-50 px-2 py-0.5 text-xs font-semibold text-red-700 ring-1 ring-inset ring-red-200">
+                <ShieldAlert size={12} /> Owner approval required
+              </span>
+            )}
+          </div>
+        </Card>
         {/* Actions */}
         <Card>
           <CardHeader title="Actions" subtitle="Counselor actions for this lead" />
-          <div className="space-y-4 px-5 py-4">
+          <div className="space-y-5 px-6 py-5">
             <div className="flex flex-wrap gap-2">
               <a
                 href={`tel:${lead.phone}`}
@@ -610,6 +601,7 @@ export default function LeadDetail() {
             </label>
           </div>
         </Card>
+        </div>
       </div>
     </div>
   );

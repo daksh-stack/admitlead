@@ -52,7 +52,7 @@ function FeeEditor({ course }: { course: Course }) {
         type="text"
         value={value}
         onChange={(e) => setValue(e.target.value)}
-        className="w-56 rounded-lg border border-slate-300 px-2 py-1 text-sm text-slate-800 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+        className="h-9 w-56 rounded-lg border border-slate-200 px-2.5 text-sm text-slate-800 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
         aria-label="Fee range"
       />
       <Btn
@@ -100,7 +100,7 @@ function FaqEditor({ faqId, answer }: { faqId: string; answer: string }) {
         value={value}
         onChange={(e) => setValue(e.target.value)}
         rows={4}
-        className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+        className="w-full rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm leading-relaxed text-slate-800 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
         aria-label="FAQ answer"
       />
       <div className="mt-2 flex gap-2">
@@ -128,27 +128,27 @@ export default function Knowledge() {
     state.courses.find((c) => c.id === courseId)?.name ?? 'Unknown course';
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-bold text-slate-900">Knowledge base</h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Knowledge base</h1>
+        <p className="mt-1 text-[13px] text-slate-500">
           The approved facts the AI is allowed to quote. <SampleTag />
         </p>
       </div>
 
-      <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+      <div className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-2.5 text-[13px] leading-relaxed text-slate-600">
         AI answers only from published entries. Edit an answer or fee range here and the simulated
         AI in the Inbox will use the updated value.
       </div>
 
-      <div className="flex flex-wrap gap-1 rounded-xl border border-slate-200 bg-white p-1 shadow-sm">
+      <div className="flex flex-wrap gap-2">
         {TABS.map((t) => (
           <button
             key={t.id}
             type="button"
             onClick={() => setTab(t.id)}
-            className={`rounded-lg px-3 py-2 text-sm font-medium transition ${
-              tab === t.id ? 'bg-emerald-600 text-white' : 'text-slate-600 hover:bg-slate-100'
+            className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition ${
+              tab === t.id ? 'bg-emerald-600 text-white shadow-sm' : 'bg-white text-slate-600 ring-1 ring-inset ring-slate-200 hover:bg-slate-50'
             }`}
           >
             {t.label}
@@ -157,9 +157,9 @@ export default function Knowledge() {
       </div>
 
       {tab === 'courses' && (
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-5 md:grid-cols-2">
           {state.courses.map((course) => (
-            <Card key={course.id}>
+            <Card key={course.id} className="transition-all hover:shadow-md">
               <CardHeader
                 title={course.name}
                 subtitle={`${course.exam} · ${course.duration} · ${course.mode}`}
@@ -175,7 +175,7 @@ export default function Knowledge() {
                   </span>
                 }
               />
-              <div className="space-y-3 px-5 py-4">
+              <div className="space-y-3 px-5 py-5">
                 <p className="text-sm text-slate-600">{course.description}</p>
                 <FeeEditor course={course} />
                 <label className="flex cursor-pointer items-center gap-2 text-sm text-slate-700">
@@ -205,7 +205,7 @@ export default function Knowledge() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead>
-                <tr className="border-b border-slate-100 text-xs uppercase tracking-wide text-slate-500">
+                <tr className="border-b border-slate-100 text-[11px] uppercase tracking-wider text-slate-400">
                   <th className="px-5 py-3 font-medium">Batch</th>
                   <th className="px-5 py-3 font-medium">Course</th>
                   <th className="px-5 py-3 font-medium">Start date</th>
@@ -217,13 +217,13 @@ export default function Knowledge() {
               </thead>
               <tbody>
                 {state.batches.map((batch) => (
-                  <tr key={batch.id} className="border-b border-slate-50 last:border-0">
-                    <td className="px-5 py-3 font-medium text-slate-800">{batch.name}</td>
-                    <td className="px-5 py-3 text-slate-600">{courseName(batch.courseId)}</td>
-                    <td className="px-5 py-3 text-slate-600">{batch.startDate}</td>
-                    <td className="px-5 py-3 text-slate-600">{batch.timing}</td>
-                    <td className="px-5 py-3 text-slate-600">{batch.mode}</td>
-                    <td className="px-5 py-3">
+                  <tr key={batch.id} className="border-b border-slate-100 transition-colors hover:bg-slate-50 last:border-0">
+                    <td className="px-5 py-3.5 font-medium text-slate-800">{batch.name}</td>
+                    <td className="px-5 py-3.5 text-slate-600">{courseName(batch.courseId)}</td>
+                    <td className="px-5 py-3.5 text-slate-600">{batch.startDate}</td>
+                    <td className="px-5 py-3.5 text-slate-600">{batch.timing}</td>
+                    <td className="px-5 py-3.5 text-slate-600">{batch.mode}</td>
+                    <td className="px-5 py-3.5">
                       <div className="flex items-center gap-2">
                         <div className="h-2 w-24 overflow-hidden rounded-full bg-slate-100">
                           <div
@@ -236,7 +236,7 @@ export default function Knowledge() {
                         </span>
                       </div>
                     </td>
-                    <td className="px-5 py-3">
+                    <td className="px-5 py-3.5">
                       <span
                         className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset ${
                           batch.status === 'Full'
@@ -258,9 +258,9 @@ export default function Knowledge() {
       )}
 
       {tab === 'faculty' && (
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-5 md:grid-cols-2">
           {state.faculty.map((member) => (
-            <Card key={member.id}>
+            <Card key={member.id} className="transition-all hover:shadow-md">
               <CardHeader
                 title={member.name}
                 subtitle={`${member.subject} · ${member.qualification}`}
@@ -271,7 +271,7 @@ export default function Knowledge() {
                   </span>
                 }
               />
-              <div className="px-5 py-4">
+              <div className="px-5 py-5">
                 <p className="text-sm text-slate-600">{member.bio}</p>
               </div>
             </Card>
@@ -280,10 +280,11 @@ export default function Knowledge() {
       )}
 
       {tab === 'faqs' && (
-        <div className="space-y-4">
+        <Card className="overflow-hidden">
+          <div className="divide-y divide-slate-100">
           {state.faqs.map((faq) => (
-            <Card key={faq.id}>
-              <div className="px-5 py-4">
+            <div key={faq.id}>
+              <div className="px-5 py-5">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <h3 className="flex items-start gap-2 text-sm font-semibold text-slate-900">
                     <HelpCircle className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
@@ -312,9 +313,10 @@ export default function Knowledge() {
                   Published — AI may quote this answer
                 </label>
               </div>
-            </Card>
+            </div>
           ))}
-        </div>
+          </div>
+        </Card>
       )}
 
       {tab === 'fees' && (
@@ -333,7 +335,7 @@ export default function Knowledge() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead>
-                <tr className="border-b border-slate-100 text-xs uppercase tracking-wide text-slate-500">
+                <tr className="border-b border-slate-100 text-[11px] uppercase tracking-wider text-slate-400">
                   <th className="px-5 py-3 font-medium">Course</th>
                   <th className="px-5 py-3 font-medium">Fee range</th>
                   <th className="px-5 py-3 font-medium">Published</th>
@@ -341,17 +343,17 @@ export default function Knowledge() {
               </thead>
               <tbody>
                 {state.courses.map((course) => (
-                  <tr key={course.id} className="border-b border-slate-50 last:border-0">
-                    <td className="px-5 py-3">
+                  <tr key={course.id} className="border-b border-slate-100 transition-colors hover:bg-slate-50 last:border-0">
+                    <td className="px-5 py-3.5">
                       <span className="flex items-center gap-2 font-medium text-slate-800">
                         <BookOpen className="h-4 w-4 text-slate-400" />
                         {course.name}
                       </span>
                     </td>
-                    <td className="px-5 py-3">
+                    <td className="px-5 py-3.5">
                       <FeeEditor course={course} />
                     </td>
-                    <td className="px-5 py-3">
+                    <td className="px-5 py-3.5">
                       <span
                         className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset ${
                           course.published

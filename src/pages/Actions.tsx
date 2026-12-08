@@ -48,15 +48,15 @@ export default function Actions() {
   });
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Next-Best-Action Engine</h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Next-Best-Action Engine</h1>
+        <p className="mt-1 text-[13px] text-slate-500">
           Simulated decision layer — every recommendation shows the signals behind it. <SampleTag />
         </p>
       </div>
 
-      <p className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+      <p className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-2.5 text-[13px] leading-relaxed text-slate-600">
         <Sparkles className="mr-1.5 inline h-4 w-4 align-[-2px]" />
         Recommendations are ranked by expected value and urgency from sample lead signals. Counselors
         decide what to act on — this demo does not call, message or enrol anyone automatically.
@@ -70,10 +70,10 @@ export default function Actions() {
               key={r}
               type="button"
               onClick={() => setRisk(r)}
-              className={`rounded-lg px-3 py-1.5 text-sm font-medium transition ${
+              className={`rounded-full px-3.5 py-1.5 text-[13px] font-medium transition ${
                 risk === r
                   ? 'bg-emerald-600 text-white shadow-sm'
-                  : 'bg-white text-slate-600 ring-1 ring-inset ring-slate-300 hover:bg-slate-50'
+                  : 'bg-white text-slate-600 ring-1 ring-inset ring-slate-200 hover:bg-slate-50'
               }`}
             >
               {r === 'All' ? 'All risk' : `${r} risk`}
@@ -85,7 +85,7 @@ export default function Actions() {
           <select
             value={counselorId}
             onChange={(e) => setCounselorId(e.target.value)}
-            className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-800 focus:border-emerald-500 focus:outline-none"
+            className="h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-sm text-slate-800 focus:border-emerald-500 focus:outline-none"
           >
             <option value="All">All counselors</option>
             {state.counselors
@@ -97,29 +97,30 @@ export default function Actions() {
               ))}
           </select>
         </label>
-        <span className="text-xs text-slate-500">
+        <span className="text-[13px] text-slate-500">
           {filtered.length} recommendation{filtered.length === 1 ? '' : 's'}
         </span>
       </div>
 
       {/* Ranked actions */}
-      <div className="space-y-3">
+      <Card className="overflow-hidden">
+        <div className="divide-y divide-slate-100">
         {filtered.map((a, idx) => {
           const lead = state.leads.find((l) => l.id === a.leadId);
           if (!lead) return null;
           const profile = intelligenceProfile(lead);
           const optedOut = lead.optedOut || lead.consent === 'Opted out';
           return (
-            <Card key={a.leadId} className="p-5">
+            <div key={a.leadId} className="p-6 transition-colors hover:bg-slate-50/60">
               <div className="flex flex-wrap items-start gap-4">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-600 text-sm font-bold text-white">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-[13px] font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-200">
                   {idx + 1}
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <Link
                       to={`/leads/${lead.id}`}
-                      className="text-sm font-bold text-slate-900 hover:text-emerald-700 hover:underline"
+                      className="text-[15px] font-semibold text-slate-900 hover:text-emerald-700 hover:underline"
                     >
                       {lead.name}
                     </Link>
@@ -136,31 +137,31 @@ export default function Actions() {
                     {lead.course} · {lead.location} · Counselor: {counselorName(lead.counselorId)}
                   </p>
 
-                  <p className="mt-3 flex items-start gap-2 text-sm font-bold text-slate-900">
+                  <p className="mt-3 flex items-start gap-2 text-[15px] font-semibold text-slate-900">
                     <Zap className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
                     {optedOut ? 'Do not contact — lead has opted out' : a.action}
                   </p>
                   <p className="mt-1.5 text-sm text-slate-600">{a.reason}</p>
 
-                  <div className="mt-3 grid gap-2 text-xs text-slate-600 sm:grid-cols-2 lg:grid-cols-4">
-                    <span className="flex items-center gap-1.5 rounded-lg bg-slate-50 px-2.5 py-2">
+                  <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-[13px] text-slate-600">
+                    <span className="flex items-center gap-1.5">
                       <Clock className="h-3.5 w-3.5 shrink-0 text-slate-400" />
                       Best time: <strong className="text-slate-800">{a.bestTime}</strong>
                     </span>
-                    <span className="flex items-center gap-1.5 rounded-lg bg-slate-50 px-2.5 py-2">
+                    <span className="flex items-center gap-1.5">
                       <Target className="h-3.5 w-3.5 shrink-0 text-slate-400" />
                       Pitch: <strong className="text-slate-800">{a.pitchAngle}</strong>
                     </span>
-                    <span className="flex items-center gap-1.5 rounded-lg bg-slate-50 px-2.5 py-2">
+                    <span className="flex items-center gap-1.5">
                       <TrendingUp className="h-3.5 w-3.5 shrink-0 text-slate-400" />
                       Conversion: <strong className="text-slate-800">{profile.conversionProbability}%</strong>
                     </span>
-                    <span className="flex items-center gap-1.5 rounded-lg bg-emerald-50 px-2.5 py-2">
+                    <span className="flex items-center gap-1.5">
                       Expected value: <strong className="text-emerald-700">{formatINR(a.expectedValueINR)}</strong>
                     </span>
                   </div>
 
-                  <p className="mt-3 text-xs text-slate-500">
+                  <p className="mt-3 border-t border-slate-100 pt-3 text-[13px] leading-relaxed text-slate-500">
                     <span className="font-medium text-slate-600">Signals: </span>
                     Intent: {profile.signals.intent} · Urgency: {profile.signals.urgency} · Budget:{' '}
                     {profile.signals.budgetSignal} · Engagement: {profile.signals.engagementScore}
@@ -170,17 +171,19 @@ export default function Actions() {
                   </p>
                 </div>
               </div>
-            </Card>
+            </div>
           );
         })}
         {filtered.length === 0 && (
-          <Card className="p-6">
-            <p className="text-sm text-slate-500">
+          <div className="px-5 py-10 text-center">
+            <Target className="mx-auto h-6 w-6 text-slate-300" />
+            <p className="mt-2 text-sm text-slate-500">
               No recommendations match these filters in the sample data.
             </p>
-          </Card>
+          </div>
         )}
-      </div>
+        </div>
+      </Card>
     </div>
   );
 }
